@@ -1,0 +1,9 @@
+.listing-preview {margin-bottom:16px;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.listing-preview p,.listing-preview small {color:#53634d;font-size:.85em}
+.listing-preview p {margin:4px 0 12px}
+.listing-preview ul {list-style:none;padding:0;margin:0;border:1px solid #b7c4ab;border-radius:14px;background:#fffff144}
+.listing-preview li {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;padding:12px 14px}
+.listing-preview li+li {border-top:1px solid #b7c4ab}
+.listing-preview li a {flex:1 1 13em;min-width:0;color:#234c37;text-underline-offset:3px}
+.listing-preview li b {font-size:.9em;font-variant-numeric:tabular-nums}
+.listing-preview li small {flex-basis:100%}

@@ -1,0 +1,67 @@
+# Local configuration and secrets; only the example is versioned.
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+data/routing/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+data/raw/
+data/processed/philadelphia_*_audit.csv
+data/processed/philadelphia_*_audit.json
+data/sessions/
+runs/
+
+data/advisor_sessions/
+
+# Rebuildable public downloads and generated data warehouse. Keep locks, reports,
+# small seed snapshots and source code in Git; never commit bulk runtime output.
+data/external/raw/
+# Includes dwellwise.sqlite3 and SQLite sidecar files.
+data/warehouse/
+
+# Runtime privacy boundary
+data/private/
+private/
+logs/
+*.log
+.envrc
+
+# Raw rejected cells stay local
+data/rejections/
+
+# React build and browser test output
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# Public source tree. Keep all runtime and third-party data local.
+/data/*
+!/data/pricing/
+!/data/sources.lock.json
+/research/
+/.claude/
+/.vscode/
+*.sqlite*
+*.db
+*.pem
+*.key
+*.zip
+*.gz
+*.joblib
+*.torrent
+*.har
+*.docx
+*.pdf
+*.mp4
+*.bak
+*.pfx
+*.env
+.DS_Store

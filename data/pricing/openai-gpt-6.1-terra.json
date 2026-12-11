@@ -1,0 +1,7 @@
+{
+  "model": "gpt-6.1-terra",
+  "version": "openai-standard-short-context-2026-12-07",
+  "input_per_million": "1.00",
+  "cached_input_per_million": "0.05",
+  "output_per_million": "5.00"
+}

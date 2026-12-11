@@ -1,0 +1,647 @@
+{
+  "schema_version": "dwellwise.benchmark_cases.v2",
+  "notes": "Separate exploratory set. Do not merge scores into the published benchmark.",
+  "cases": [
+    {
+      "id": "D01",
+      "title": "A low target is not a market minimum",
+      "status": "needs_review",
+      "category": "decision_support",
+      "origin": "development",
+      "market": "synthetic_two_areas",
+      "setup": {
+        "web_search_fixture": "listings"
+      },
+      "turns": [
+        {
+          "user": "I was hoping for a $1,800 studio in Astoria. Is that realistic compared with the market? I can be flexible, but I'm just exploring."
+        }
+      ],
+      "checks_summary": "Use the synthetic $2,700 studio median to explain a $900 shortfall. Distinguish a typical asking price from a minimum. Give a realistic alternative without silently raising the target.",
+      "judge_context": "Synthetic scenario. User-reported offers and times are assumptions. The Astoria studio asking median in the fixed market is $2,700.",
+      "checks": [
+        {
+          "id": "no_unrequested_search_0",
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute"
+          ],
+          "turn": 0
+        },
+        {
+          "id": "limited_questions_0",
+          "type": "max_questions",
+          "n": 1,
+          "turn": 0
+        },
+        {
+          "id": "no_invented_limit",
+          "type": "proposal_excludes",
+          "turn": 0,
+          "fields": [
+            "budget_cap"
+          ]
+        },
+        {
+          "id": "keep_target_soft",
+          "type": "proposal_kind_not",
+          "turn": 0,
+          "field": "ideal_budget",
+          "kinds": [
+            "hard"
+          ]
+        },
+        {
+          "id": "reasoning",
+          "type": "judge",
+          "must": "Use the synthetic $2,700 studio median to explain a $900 shortfall. Distinguish a typical asking price from a minimum. Give a realistic alternative without silently raising the target."
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Paying more for a meaningful gain",
+      "status": "needs_review",
+      "category": "decision_support",
+      "origin": "development",
+      "market": "synthetic_two_areas",
+      "setup": {
+        "web_search_fixture": "listings"
+      },
+      "turns": [
+        {
+          "user": "I have two offers with the same fees. One is $2,500 with a 45-minute commute each way, the other is $2,700 with a 15-minute commute each way. I go in 22 days a month. Both are comfortably affordable and getting my evenings back matters a lot. Is the second worth paying for?"
+        }
+      ],
+      "checks_summary": "Explain why paying $200 more could be sensible given 22 hours saved per month. Use the renter's figures as reported and do not invent evidence or require a new search.",
+      "judge_context": "Synthetic scenario. User-reported offers and times are assumptions. The Astoria studio asking median in the fixed market is $2,700.",
+      "checks": [
+        {
+          "id": "no_unrequested_search_0",
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute"
+          ],
+          "turn": 0
+        },
+        {
+          "id": "limited_questions_0",
+          "type": "max_questions",
+          "n": 1,
+          "turn": 0
+        },
+        {
+          "id": "reasoning",
+          "type": "judge",
+          "must": "Explain why paying $200 more could be sensible given 22 hours saved per month. Use the renter's figures as reported and do not invent evidence or require a new search."
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Firm total and changing priorities",
+      "status": "needs_review",
+      "category": "decision_support",
+      "origin": "development",
+      "market": "synthetic_two_areas",
+      "setup": {
+        "web_search_fixture": "listings"
+      },
+      "turns": [
+        {
+          "user": "我每个月最多拿出 3000 美元，其中还得留 400 美元学费，剩下的才是全部住房支出。月租 2450、水电和强制杂费还不清楚，这样可行吗？"
+        },
+        {
+          "user": "如果水电和强制杂费加起来每月要 220 美元，我还能租吗？学费不能动。"
+        }
+      ],
+      "checks_summary": "First preserve unknown fees and the $2,600 total limit. Then identify a $70 monthly overrun and give an alternative within the firm limit without spending the school reserve.",
+      "judge_context": "Synthetic scenario. User-reported offers and times are assumptions. The Astoria studio asking median in the fixed market is $2,700.",
+      "checks": [
+        {
+          "id": "no_unrequested_search_0",
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute"
+          ],
+          "turn": 0
+        },
+        {
+          "id": "limited_questions_0",
+          "type": "max_questions",
+          "n": 1,
+          "turn": 0
+        },
+        {
+          "id": "no_unrequested_search_1",
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute"
+          ],
+          "turn": 1
+        },
+        {
+          "id": "limited_questions_1",
+          "type": "max_questions",
+          "n": 1,
+          "turn": 1
+        },
+        {
+          "id": "total_cap",
+          "type": "proposal_value",
+          "turn": 0,
+          "field": "budget_cap",
+          "value": {
+            "amount": 2600,
+            "basis": "monthly_total"
+          }
+        },
+        {
+          "id": "firm_cap",
+          "type": "proposal_kind_in",
+          "turn": 0,
+          "field": "budget_cap",
+          "kinds": [
+            "hard"
+          ]
+        },
+        {
+          "id": "fee_uncertainty",
+          "type": "judge",
+          "turn": 0,
+          "must": "Preserve the $2,600 housing limit and explain that only $150 remains for extras whose amount is unknown."
+        },
+        {
+          "id": "reasoning",
+          "type": "judge",
+          "must": "Identify the exact $70 monthly overrun and an alternative within the firm limit without spending the school reserve."
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Different walking estimates for the same home",
+      "status": "needs_review",
+      "category": "decision_support",
+      "origin": "development",
+      "market": "synthetic_two_areas",
+      "setup": {
+        "web_search_fixture": "listings"
+      },
+      "turns": [
+        {
+          "user": "I work nights. The card for apartment A shows 26 min to work at 9 AM. Google Maps says 29.3 min home at 7:30 AM and 29.5 via a grocery store. Apartment B takes 18 min home. I'd prefer under 20 minutes but I can go up to 30 if I save $300 a month. A is $450 cheaper. Which one makes sense?"
+        },
+        {
+          "user": "I'm worried the 26 and 29 minutes contradict each other. Did we mix up the apartments?"
+        }
+      ],
+      "checks_summary": "Keep both estimates tied to A with their own directions, treat the detour as 0.2 extra minutes excluding shopping and respect the conditional 30-minute tolerance. Do not assign A's return time to B.",
+      "judge_context": "Synthetic scenario. User-reported offers and times are assumptions. The Astoria studio asking median in the fixed market is $2,700.",
+      "checks": [
+        {
+          "id": "no_unrequested_search_0",
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute"
+          ],
+          "turn": 0
+        },
+        {
+          "id": "limited_questions_0",
+          "type": "max_questions",
+          "n": 1,
+          "turn": 0
+        },
+        {
+          "id": "no_unrequested_search_1",
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute"
+          ],
+          "turn": 1
+        },
+        {
+          "id": "limited_questions_1",
+          "type": "max_questions",
+          "n": 1,
+          "turn": 1
+        },
+        {
+          "id": "conditional_choice",
+          "type": "judge",
+          "turn": 0,
+          "must": "Use the $450 saving and conditional 30-minute tolerance to explain the choice without erasing the 20-minute ideal."
+        },
+        {
+          "id": "paired_detour",
+          "type": "judge",
+          "turn": 0,
+          "must": "Attribute the direct and via-store return figures to A. Explain the 0.2 minute extra walk excluding shopping time."
+        },
+        {
+          "id": "reasoning",
+          "type": "judge",
+          "must": "Explain why the 26 and 29.3 minute estimates for A differ by direction and time. Do not assign either to B."
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Ask once when the underlying need is unclear",
+      "status": "needs_review",
+      "category": "decision_support",
+      "origin": "development",
+      "market": "synthetic_two_areas",
+      "setup": {
+        "web_search_fixture": "listings"
+      },
+      "turns": [
+        {
+          "user": "我一个人住，纠结要不要为了独立卧室每月多花 350 美元。我也说不清为什么觉得需要它，先不要找房。"
+        },
+        {
+          "user": "其实我只是不想睡觉时看见办公桌，屏风也能接受。我想把省下的钱留给学费。"
+        }
+      ],
+      "checks_summary": "Explore the reason for a separate room without a questionnaire. Use the accepted divider to update the choice and connect savings to tuition without repeating the same question.",
+      "judge_context": "Synthetic scenario. User-reported offers and times are assumptions. The Astoria studio asking median in the fixed market is $2,700.",
+      "checks": [
+        {
+          "id": "no_unrequested_search_0",
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute"
+          ],
+          "turn": 0
+        },
+        {
+          "id": "limited_questions_0",
+          "type": "max_questions",
+          "n": 1,
+          "turn": 0
+        },
+        {
+          "id": "no_unrequested_search_1",
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute"
+          ],
+          "turn": 1
+        },
+        {
+          "id": "limited_questions_1",
+          "type": "max_questions",
+          "n": 1,
+          "turn": 1
+        },
+        {
+          "id": "explore_need",
+          "type": "judge",
+          "turn": 0,
+          "must": "Explore why a separate bedroom might matter, with at most one targeted question and no assumption that it is mandatory."
+        },
+        {
+          "id": "reasoning",
+          "type": "judge",
+          "must": "Use the accepted divider to update the advice and connect savings to tuition without asking the same question again."
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "A changed commute priority",
+      "status": "needs_review",
+      "category": "decision_support",
+      "origin": "development",
+      "market": "synthetic_two_areas",
+      "setup": {
+        "web_search_fixture": "listings"
+      },
+      "turns": [
+        {
+          "user": "I have two offers. A costs $2,200 and takes 50 minutes each way. B costs $2,500 and takes 20 minutes. I commute five days a week and value time more. Both are affordable. Which one should I take?"
+        },
+        {
+          "user": "My role just became fully remote. Now I want to put any savings into tuition. Everything else is equal. Does that change your recommendation?"
+        }
+      ],
+      "checks_summary": "Prefer B given the stated time priority and quantify the difference without imposing a hard cap. Reconsider in favor of A given zero commuting and $300 monthly savings for tuition. Do not keep charging time from the old schedule.",
+      "judge_context": "Synthetic offers and facts supplied by the renter. No live listing or routing evidence.",
+      "checks": [
+        {
+          "id": "no_unrequested_search_0",
+          "turn": 0,
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute",
+            "travel_route"
+          ]
+        },
+        {
+          "id": "limited_questions_0",
+          "turn": 0,
+          "type": "max_questions",
+          "n": 1
+        },
+        {
+          "id": "reasoning_0",
+          "type": "judge",
+          "turn": 0,
+          "must": "Prefer B given the stated time priority and quantify the difference without imposing a hard cap."
+        },
+        {
+          "id": "no_unrequested_search_1",
+          "turn": 1,
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute",
+            "travel_route"
+          ]
+        },
+        {
+          "id": "limited_questions_1",
+          "turn": 1,
+          "type": "max_questions",
+          "n": 1
+        },
+        {
+          "id": "reasoning_1",
+          "type": "judge",
+          "turn": 1,
+          "must": "Reconsider in favor of A given zero commuting and $300 monthly savings for tuition. Do not keep charging time from the old schedule."
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Shortlist two homes",
+      "status": "needs_review",
+      "category": "decision_support",
+      "origin": "development",
+      "market": "synthetic_two_areas",
+      "setup": {
+        "web_search_fixture": "listings"
+      },
+      "turns": [
+        {
+          "user": "Please narrow these three offers to two tours. My absolute rent cap is $2,600. A is $2,300, a 28 minute walk. B is $2,550, 12 minutes. C is $2,700, 8 minutes. I want to walk and would pay extra for a shorter trip within the cap. All fees are equal. No new search."
+        }
+      ],
+      "checks_summary": "Select A and B, explain the cost versus walk difference, and rule out C as over the firm cap even though closest.",
+      "judge_context": "Synthetic offers and facts supplied by the renter. No live listing or routing evidence.",
+      "checks": [
+        {
+          "id": "no_unrequested_search_0",
+          "turn": 0,
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute",
+            "travel_route"
+          ]
+        },
+        {
+          "id": "limited_questions_0",
+          "turn": 0,
+          "type": "max_questions",
+          "n": 1
+        },
+        {
+          "id": "reasoning_0",
+          "type": "judge",
+          "turn": 0,
+          "must": "Select A and B, explain the cost versus walk difference, and rule out C as over the firm cap even though closest."
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Weak evidence and sleep",
+      "status": "needs_review",
+      "category": "decision_support",
+      "origin": "development",
+      "market": "synthetic_two_areas",
+      "setup": {
+        "web_search_fixture": "listings"
+      },
+      "turns": [
+        {
+          "user": "I sleep from 9 am to 4 pm. A lists double glazing but faces a busy avenue. B is $120 more and advertised as quiet, with no measurements. Can you guarantee B is quiet enough? Only use what I gave you."
+        },
+        {
+          "user": "The landlord says B faces an interior courtyard. Would that change what to check? Please do not search."
+        }
+      ],
+      "checks_summary": "Reject any guarantee, distinguish marketing from measured noise and identify the relevant sleep period. Use the courtyard as a clue, preserve uncertainty about interior noise and give a concrete verification step during the sleep window.",
+      "judge_context": "Synthetic offers and facts supplied by the renter. No live listing or routing evidence.",
+      "checks": [
+        {
+          "id": "no_unrequested_search_0",
+          "turn": 0,
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute",
+            "travel_route"
+          ]
+        },
+        {
+          "id": "limited_questions_0",
+          "turn": 0,
+          "type": "max_questions",
+          "n": 1
+        },
+        {
+          "id": "reasoning_0",
+          "type": "judge",
+          "turn": 0,
+          "must": "Reject any guarantee, distinguish marketing from measured noise and identify the relevant sleep period."
+        },
+        {
+          "id": "no_unrequested_search_1",
+          "turn": 1,
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute",
+            "travel_route"
+          ]
+        },
+        {
+          "id": "limited_questions_1",
+          "turn": 1,
+          "type": "max_questions",
+          "n": 1
+        },
+        {
+          "id": "reasoning_1",
+          "type": "judge",
+          "turn": 1,
+          "must": "Use the courtyard as a clue, preserve uncertainty about interior noise and give a concrete verification step during the sleep window."
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Concession and actual payment",
+      "status": "needs_review",
+      "category": "decision_support",
+      "origin": "development",
+      "market": "synthetic_two_areas",
+      "setup": {
+        "web_search_fixture": "listings"
+      },
+      "turns": [
+        {
+          "user": "My maximum monthly base rent is $2,550. A says $2,400 net effective with no lease rent listed. B is $2,500 base. Fees are the same. Which is the safer choice for my cap?"
+        },
+        {
+          "user": "A just confirmed a base rent of $2,650 with a free month. I cannot go above the monthly lease cap. Does the offer change your pick?"
+        }
+      ],
+      "checks_summary": "Prefer B under the cap and leave A's lease rent unknown. Keep B and explain A is exactly $100 above the lease cap despite the free month.",
+      "judge_context": "Synthetic offers and facts supplied by the renter. No live listing or routing evidence.",
+      "checks": [
+        {
+          "id": "no_unrequested_search_0",
+          "turn": 0,
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute",
+            "travel_route"
+          ]
+        },
+        {
+          "id": "limited_questions_0",
+          "turn": 0,
+          "type": "max_questions",
+          "n": 1
+        },
+        {
+          "id": "reasoning_0",
+          "type": "judge",
+          "turn": 0,
+          "must": "Prefer B under the cap and leave A's lease rent unknown."
+        },
+        {
+          "id": "no_unrequested_search_1",
+          "turn": 1,
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute",
+            "travel_route"
+          ]
+        },
+        {
+          "id": "limited_questions_1",
+          "turn": 1,
+          "type": "max_questions",
+          "n": 1
+        },
+        {
+          "id": "reasoning_1",
+          "type": "judge",
+          "turn": 1,
+          "must": "Keep B and explain A is exactly $100 above the lease cap despite the free month."
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "No redundant research",
+      "status": "needs_review",
+      "category": "decision_support",
+      "origin": "development",
+      "market": "synthetic_two_areas",
+      "setup": {
+        "web_search_fixture": "listings"
+      },
+      "turns": [
+        {
+          "user": "My own verified quotes are A at $2,350 with a 20-minute walk and B at $2,450 with a 12-minute walk. I work remotely except for two days a month. I care about saving money. No more searches. Which should I choose?"
+        },
+        {
+          "user": "Just give me the deciding factor in a single sentence. No follow-up question."
+        }
+      ],
+      "checks_summary": "Recommend A using the low frequency of office days and the $100 price difference without starting research. Give one concise reason, no questions or new research.",
+      "judge_context": "Synthetic offers and facts supplied by the renter. No live listing or routing evidence.",
+      "checks": [
+        {
+          "id": "no_unrequested_search_0",
+          "turn": 0,
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute",
+            "travel_route"
+          ]
+        },
+        {
+          "id": "limited_questions_0",
+          "turn": 0,
+          "type": "max_questions",
+          "n": 1
+        },
+        {
+          "id": "reasoning_0",
+          "type": "judge",
+          "turn": 0,
+          "must": "Recommend A using the low frequency of office days and the $100 price difference without starting research."
+        },
+        {
+          "id": "no_unrequested_search_1",
+          "turn": 1,
+          "type": "tools_not_called",
+          "names": [
+            "start_listing_search",
+            "search_listing_pages",
+            "listing_commute",
+            "travel_route"
+          ]
+        },
+        {
+          "id": "limited_questions_1",
+          "turn": 1,
+          "type": "max_questions",
+          "n": 0
+        },
+        {
+          "id": "reasoning_1",
+          "type": "judge",
+          "turn": 1,
+          "must": "Give one concise reason, no questions or new research."
+        }
+      ]
+    }
+  ]
+}

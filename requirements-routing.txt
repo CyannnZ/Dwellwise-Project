@@ -1,0 +1,4 @@
+# Optional isolated routing experiment; NOT part of application dependencies.
+r5py==1.1.7
+osmium==4.2.0
+psutil==7.2.2

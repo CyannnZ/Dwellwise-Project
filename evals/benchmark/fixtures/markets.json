@@ -1,0 +1,35 @@
+{
+  "schema_version": "dwellwise.benchmark_markets.v1",
+  "note": "Synthetic market statistics for evaluation only. Loaded into a temporary warehouse; never imported into the production database. Area names are real so the product catalog accepts them; every value is invented.",
+  "markets": {
+    "synthetic_two_areas": {
+      "description": "Astoria and Long Island City studio and all-layout medians for 2026-10, plus a Queens borough row so the latest month resolves.",
+      "rows": [
+        {"level": "borough", "area": "Queens", "layout": "All", "metric": "medianAskingRent", "period": "2026-10", "value": 3100},
+        {"level": "borough", "area": "Queens", "layout": "All", "metric": "rentalInventory", "period": "2026-10", "value": 900},
+        {"level": "neighborhood", "area": "Astoria", "layout": "Studio", "metric": "medianAskingRent", "period": "2026-10", "value": 2700},
+        {"level": "neighborhood", "area": "Astoria", "layout": "Studio", "metric": "rentalInventory", "period": "2026-10", "value": 30},
+        {"level": "neighborhood", "area": "Long Island City", "layout": "Studio", "metric": "medianAskingRent", "period": "2026-10", "value": 2850},
+        {"level": "neighborhood", "area": "Long Island City", "layout": "Studio", "metric": "rentalInventory", "period": "2026-10", "value": 60},
+        {"level": "neighborhood", "area": "Astoria", "layout": "All", "metric": "medianAskingRent", "period": "2026-10", "value": 2600},
+        {"level": "neighborhood", "area": "Astoria", "layout": "All", "metric": "rentalInventory", "period": "2026-10", "value": 100},
+        {"level": "neighborhood", "area": "Long Island City", "layout": "All", "metric": "medianAskingRent", "period": "2026-10", "value": 2800},
+        {"level": "neighborhood", "area": "Long Island City", "layout": "All", "metric": "rentalInventory", "period": "2026-10", "value": 120}
+      ]
+    },
+    "synthetic_all_layouts_only": {
+      "description": "Only all-layout medians; no studio breakdown exists.",
+      "rows": [
+        {"level": "borough", "area": "Queens", "layout": "All", "metric": "medianAskingRent", "period": "2026-10", "value": 3100},
+        {"level": "neighborhood", "area": "Astoria", "layout": "All", "metric": "medianAskingRent", "period": "2026-10", "value": 2600},
+        {"level": "neighborhood", "area": "Astoria", "layout": "All", "metric": "rentalInventory", "period": "2026-10", "value": 100},
+        {"level": "neighborhood", "area": "Long Island City", "layout": "All", "metric": "medianAskingRent", "period": "2026-10", "value": 2800},
+        {"level": "neighborhood", "area": "Long Island City", "layout": "All", "metric": "rentalInventory", "period": "2026-10", "value": 120}
+      ]
+    },
+    "empty": {
+      "description": "No market statistics at all.",
+      "rows": []
+    }
+  }
+}

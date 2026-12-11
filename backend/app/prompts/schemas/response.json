@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dwellwise Proposed Agent Response",
+  "description": "Design contract for the final model response. Tool calls use separate registered schemas. Host must validate references, support, versions and execution results.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "response_language", "state_version", "task_stage", "status",
+    "summary", "claims", "result_refs", "candidate_notes", "unknowns", "questions",
+    "search_plan_ref", "next_step"
+  ],
+  "properties": {
+    "schema_version": {"const": "dwellwise.agent_response.proposed.v1"},
+    "response_language": {"type": "string", "minLength": 2, "maxLength": 35},
+    "state_version": {"type": "integer", "minimum": 0},
+    "task_stage": {
+      "enum": ["market_understanding", "clarification", "area_selection", "search_plan", "listing_search", "recommendation", "comparison"]
+    },
+    "status": {"enum": ["answered", "clarification_required", "partial", "no_results", "unavailable"]},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "claims": {
+      "type": "array", "maxItems": 30,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["kind", "text", "evidence_refs"],
+        "properties": {
+          "kind": {"enum": ["fact", "interpretation"]},
+          "text": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "evidence_refs": {"$ref": "#/$defs/nonempty_refs"}
+        }
+      }
+    },
+    "result_refs": {"$ref": "#/$defs/refs"},
+    "candidate_notes": {
+      "type": "array", "maxItems": 12,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["candidate_id", "assessment_result_ref", "text", "evidence_refs"],
+        "properties": {
+          "candidate_id": {"$ref": "#/$defs/ref"},
+          "assessment_result_ref": {"$ref": "#/$defs/ref"},
+          "text": {"type": "string", "minLength": 1, "maxLength": 1200},
+          "evidence_refs": {"$ref": "#/$defs/nonempty_refs"}
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array", "maxItems": 30,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["field", "candidate_id", "description"],
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 96},
+          "candidate_id": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "description": {"type": "string", "minLength": 1, "maxLength": 500}
+        }
+      }
+    },
+    "questions": {
+      "type": "array", "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["question_id", "fields", "text", "required_for_next_step"],
+        "properties": {
+          "question_id": {"$ref": "#/$defs/ref"},
+          "fields": {
+            "type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1, "maxLength": 96}
+          },
+          "text": {"type": "string", "minLength": 1, "maxLength": 500},
+          "required_for_next_step": {"type": "boolean"}
+        }
+      }
+    },
+    "search_plan_ref": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+    "next_step": {
+      "enum": ["answer_question", "revise_requirements", "review_areas", "review_search_plan", "continue_search", "review_candidates", "compare_candidates", "done"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "clarification_required"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "questions": {"minItems": 1, "contains": {"properties": {"required_for_next_step": {"const": true}}, "required": ["required_for_next_step"]}},
+          "next_step": {"const": "answer_question"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"search_plan_ref": {"type": "string"}}, "required": ["search_plan_ref"]},
+      "then": {"properties": {"result_refs": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"candidate_notes": {"minItems": 1}}, "required": ["candidate_notes"]},
+      "then": {"properties": {"result_refs": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "no_results"}}, "required": ["status"]},
+      "then": {"properties": {"result_refs": {"minItems": 1}, "candidate_notes": {"maxItems": 0}}}
+    }
+  ],
+  "$defs": {
+    "ref": {"type": "string", "minLength": 1, "maxLength": 200},
+    "refs": {"type": "array", "maxItems": 100, "uniqueItems": true, "items": {"$ref": "#/$defs/ref"}},
+    "nonempty_refs": {"allOf": [{"$ref": "#/$defs/refs"}, {"minItems": 1}]}
+  }
+}

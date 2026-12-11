@@ -1,0 +1,1098 @@
+{
+  "Query": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+      "Point": {
+        "additionalProperties": false,
+        "properties": {
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Longitude",
+            "type": "number"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "Point",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "market": {
+        "title": "Market",
+        "type": "string"
+      },
+      "center": {
+        "$ref": "#/$defs/Point"
+      },
+      "center_reference": {
+        "minLength": 1,
+        "title": "Center Reference",
+        "type": "string"
+      },
+      "radius_km": {
+        "exclusiveMinimum": 0,
+        "maximum": 100,
+        "title": "Radius Km",
+        "type": "number"
+      },
+      "mode": {
+        "enum": [
+          "historical_demo",
+          "current_sample",
+          "saved_preview"
+        ],
+        "title": "Mode",
+        "type": "string"
+      },
+      "scenario_ref": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Scenario Ref"
+      },
+      "bedrooms": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Bedrooms"
+      },
+      "rental_scopes": {
+        "anyOf": [
+          {
+            "items": {
+              "enum": [
+                "whole_unit",
+                "shared",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Rental Scopes"
+      },
+      "granularities": {
+        "anyOf": [
+          {
+            "items": {
+              "enum": [
+                "unit",
+                "floorplan",
+                "building",
+                "advertisement"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Granularities"
+      }
+    },
+    "required": [
+      "market",
+      "center",
+      "center_reference",
+      "radius_km",
+      "mode"
+    ],
+    "title": "Query",
+    "type": "object"
+  },
+  "EngineeringConfig": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "max_query_rows": {
+        "default": 300,
+        "maximum": 2000,
+        "minimum": 1,
+        "title": "Max Query Rows",
+        "type": "integer"
+      },
+      "max_route_candidates": {
+        "default": 12,
+        "maximum": 100,
+        "minimum": 1,
+        "title": "Max Route Candidates",
+        "type": "integer"
+      },
+      "max_route_calls": {
+        "default": 24,
+        "maximum": 200,
+        "minimum": 0,
+        "title": "Max Route Calls",
+        "type": "integer"
+      },
+      "max_geocode_calls": {
+        "default": 3,
+        "maximum": 10,
+        "minimum": 0,
+        "title": "Max Geocode Calls",
+        "type": "integer"
+      },
+      "max_schemes": {
+        "default": 4,
+        "maximum": 12,
+        "minimum": 1,
+        "title": "Max Schemes",
+        "type": "integer"
+      },
+      "min_sample_size": {
+        "default": 5,
+        "maximum": 100,
+        "minimum": 2,
+        "title": "Min Sample Size",
+        "type": "integer"
+      },
+      "distance_band_km": {
+        "default": 3,
+        "exclusiveMinimum": 0,
+        "maximum": 50,
+        "title": "Distance Band Km",
+        "type": "number"
+      },
+      "commute_bands_minutes": {
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 12,
+        "title": "Commute Bands Minutes",
+        "type": "array"
+      },
+      "current_freshness_hours": {
+        "default": 48,
+        "exclusiveMinimum": 0,
+        "maximum": 168,
+        "title": "Current Freshness Hours",
+        "type": "number"
+      }
+    },
+    "title": "EngineeringConfig",
+    "type": "object"
+  },
+  "Inventory": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+      "FixedFee": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "amount": {
+            "minimum": 0,
+            "title": "Amount",
+            "type": "number"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "cadence": {
+            "enum": [
+              "monthly",
+              "one_time"
+            ],
+            "title": "Cadence",
+            "type": "string"
+          },
+          "applies_to": {
+            "enum": [
+              "unit",
+              "floorplan",
+              "building",
+              "unknown"
+            ],
+            "title": "Applies To",
+            "type": "string"
+          },
+          "verified": {
+            "default": false,
+            "title": "Verified",
+            "type": "boolean"
+          },
+          "evidence_ref": {
+            "title": "Evidence Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "amount",
+          "currency",
+          "cadence",
+          "applies_to",
+          "evidence_ref"
+        ],
+        "title": "FixedFee",
+        "type": "object"
+      },
+      "Listing": {
+        "additionalProperties": false,
+        "properties": {
+          "record_id": {
+            "title": "Record Id",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "source_listing_id": {
+            "title": "Source Listing Id",
+            "type": "string"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Url"
+          },
+          "market": {
+            "title": "Market",
+            "type": "string"
+          },
+          "historical": {
+            "title": "Historical",
+            "type": "boolean"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Address"
+          },
+          "point": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Point"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "coordinate_verified": {
+            "default": false,
+            "title": "Coordinate Verified",
+            "type": "boolean"
+          },
+          "granularity": {
+            "enum": [
+              "unit",
+              "floorplan",
+              "building",
+              "advertisement"
+            ],
+            "title": "Granularity",
+            "type": "string"
+          },
+          "property_type": {
+            "default": "unknown",
+            "enum": [
+              "apartment",
+              "house",
+              "condo",
+              "townhouse",
+              "unknown"
+            ],
+            "title": "Property Type",
+            "type": "string"
+          },
+          "rental_scope": {
+            "default": "unknown",
+            "enum": [
+              "whole_unit",
+              "shared",
+              "unknown"
+            ],
+            "title": "Rental Scope",
+            "type": "string"
+          },
+          "bedrooms": {
+            "anyOf": [
+              {
+                "maximum": 20,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bedrooms"
+          },
+          "advertised_rent": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Advertised Rent"
+          },
+          "advertised_range": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Advertised Range"
+          },
+          "currency": {
+            "default": "USD",
+            "title": "Currency",
+            "type": "string"
+          },
+          "rent_period": {
+            "default": "unknown",
+            "enum": [
+              "month",
+              "unknown"
+            ],
+            "title": "Rent Period",
+            "type": "string"
+          },
+          "rent_basis": {
+            "default": "unknown",
+            "enum": [
+              "advertised",
+              "net_effective",
+              "unknown"
+            ],
+            "title": "Rent Basis",
+            "type": "string"
+          },
+          "fixed_fees": {
+            "items": {
+              "$ref": "#/$defs/FixedFee"
+            },
+            "title": "Fixed Fees",
+            "type": "array"
+          },
+          "fees_complete": {
+            "default": false,
+            "title": "Fees Complete",
+            "type": "boolean"
+          },
+          "available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Available"
+          },
+          "availability_verified_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Availability Verified At"
+          },
+          "verified_unit_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Verified Unit Key"
+          },
+          "content_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Content Group"
+          },
+          "quality_flags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Quality Flags",
+            "type": "array"
+          },
+          "simulated": {
+            "default": false,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "record_id",
+          "source_id",
+          "source_listing_id",
+          "evidence_refs",
+          "market",
+          "historical",
+          "observed_at",
+          "granularity"
+        ],
+        "title": "Listing",
+        "type": "object"
+      },
+      "Point": {
+        "additionalProperties": false,
+        "properties": {
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Longitude",
+            "type": "number"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "Point",
+        "type": "object"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "access": {
+            "enum": [
+              "local_research",
+              "authorized_current",
+              "test_only"
+            ],
+            "title": "Access",
+            "type": "string"
+          },
+          "permission_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Permission Ref"
+          },
+          "sampling": {
+            "title": "Sampling",
+            "type": "string"
+          },
+          "public_display_authorized": {
+            "default": false,
+            "title": "Public Display Authorized",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source_id",
+          "name",
+          "path",
+          "sha256",
+          "access",
+          "sampling"
+        ],
+        "title": "Source",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "sources": {
+        "items": {
+          "$ref": "#/$defs/Source"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "rows": {
+        "items": {
+          "$ref": "#/$defs/Listing"
+        },
+        "title": "Rows",
+        "type": "array"
+      }
+    },
+    "required": [
+      "sources",
+      "rows"
+    ],
+    "title": "Inventory",
+    "type": "object"
+  },
+  "TimeScenario": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "enum": [
+          "departure",
+          "arrival"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "at": {
+        "format": "date-time",
+        "title": "At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "kind",
+      "at"
+    ],
+    "title": "TimeScenario",
+    "type": "object"
+  },
+  "DestinationResolution": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+      "GeoCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "formatted_address": {
+            "title": "Formatted Address",
+            "type": "string"
+          },
+          "point": {
+            "$ref": "#/$defs/Point"
+          },
+          "partial_match": {
+            "title": "Partial Match",
+            "type": "boolean"
+          },
+          "precision": {
+            "title": "Precision",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "simulated": {
+            "default": false,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "formatted_address",
+          "point",
+          "partial_match",
+          "precision",
+          "provider"
+        ],
+        "title": "GeoCandidate",
+        "type": "object"
+      },
+      "Point": {
+        "additionalProperties": false,
+        "properties": {
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Longitude",
+            "type": "number"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "Point",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "status": {
+        "enum": [
+          "needs_input",
+          "needs_confirmation",
+          "ambiguous",
+          "unavailable",
+          "not_found",
+          "error",
+          "limit_reached"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "destination_version": {
+        "title": "Destination Version",
+        "type": "integer"
+      },
+      "destination_key": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Destination Key"
+      },
+      "candidates": {
+        "items": {
+          "$ref": "#/$defs/GeoCandidate"
+        },
+        "title": "Candidates",
+        "type": "array"
+      },
+      "checked_at": {
+        "format": "date-time",
+        "title": "Checked At",
+        "type": "string"
+      },
+      "warnings": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Warnings",
+        "type": "array"
+      }
+    },
+    "required": [
+      "status",
+      "destination_version",
+      "destination_key",
+      "checked_at"
+    ],
+    "title": "DestinationResolution",
+    "type": "object"
+  },
+  "ConfirmedDestination": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+      "GeoCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "formatted_address": {
+            "title": "Formatted Address",
+            "type": "string"
+          },
+          "point": {
+            "$ref": "#/$defs/Point"
+          },
+          "partial_match": {
+            "title": "Partial Match",
+            "type": "boolean"
+          },
+          "precision": {
+            "title": "Precision",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "simulated": {
+            "default": false,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "formatted_address",
+          "point",
+          "partial_match",
+          "precision",
+          "provider"
+        ],
+        "title": "GeoCandidate",
+        "type": "object"
+      },
+      "Point": {
+        "additionalProperties": false,
+        "properties": {
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Longitude",
+            "type": "number"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "Point",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "candidate": {
+        "$ref": "#/$defs/GeoCandidate"
+      },
+      "destination_version": {
+        "title": "Destination Version",
+        "type": "integer"
+      },
+      "destination_key": {
+        "title": "Destination Key",
+        "type": "string"
+      },
+      "confirmed_at": {
+        "format": "date-time",
+        "title": "Confirmed At",
+        "type": "string"
+      },
+      "ambiguity_acknowledged": {
+        "title": "Ambiguity Acknowledged",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "candidate",
+      "destination_version",
+      "destination_key",
+      "confirmed_at",
+      "ambiguity_acknowledged"
+    ],
+    "title": "ConfirmedDestination",
+    "type": "object"
+  },
+  "RouteResult": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+      "Point": {
+        "additionalProperties": false,
+        "properties": {
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Longitude",
+            "type": "number"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "Point",
+        "type": "object"
+      },
+      "TimeScenario": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "departure",
+              "arrival"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "at"
+        ],
+        "title": "TimeScenario",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "record_id": {
+        "title": "Record Id",
+        "type": "string"
+      },
+      "origin": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Point"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "destination_key": {
+        "title": "Destination Key",
+        "type": "string"
+      },
+      "destination_version": {
+        "title": "Destination Version",
+        "type": "integer"
+      },
+      "destination_point": {
+        "$ref": "#/$defs/Point"
+      },
+      "mode": {
+        "enum": [
+          "transit",
+          "walk",
+          "bicycle",
+          "drive"
+        ],
+        "title": "Mode",
+        "type": "string"
+      },
+      "scenario": {
+        "$ref": "#/$defs/TimeScenario"
+      },
+      "status": {
+        "enum": [
+          "ok",
+          "unavailable",
+          "unknown_origin",
+          "no_route",
+          "unsupported",
+          "error",
+          "limit_reached",
+          "not_selected"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "minutes": {
+        "anyOf": [
+          {
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Minutes"
+      },
+      "distance_meters": {
+        "anyOf": [
+          {
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Distance Meters"
+      },
+      "computed_at": {
+        "format": "date-time",
+        "title": "Computed At",
+        "type": "string"
+      },
+      "provider": {
+        "title": "Provider",
+        "type": "string"
+      },
+      "simulated": {
+        "title": "Simulated",
+        "type": "boolean"
+      },
+      "origin_verified": {
+        "title": "Origin Verified",
+        "type": "boolean"
+      },
+      "destination_precise": {
+        "title": "Destination Precise",
+        "type": "boolean"
+      },
+      "historical_listing": {
+        "title": "Historical Listing",
+        "type": "boolean"
+      },
+      "temporal_scope": {
+        "const": "current_scenario_not_historical",
+        "default": "current_scenario_not_historical",
+        "title": "Temporal Scope",
+        "type": "string"
+      },
+      "time_sensitive": {
+        "default": false,
+        "title": "Time Sensitive",
+        "type": "boolean"
+      },
+      "cache_policy": {
+        "title": "Cache Policy",
+        "type": "string"
+      },
+      "attribution": {
+        "title": "Attribution",
+        "type": "string"
+      }
+    },
+    "required": [
+      "record_id",
+      "origin",
+      "destination_key",
+      "destination_version",
+      "destination_point",
+      "mode",
+      "scenario",
+      "status",
+      "computed_at",
+      "provider",
+      "simulated",
+      "origin_verified",
+      "destination_precise",
+      "historical_listing",
+      "cache_policy",
+      "attribution"
+    ],
+    "title": "RouteResult",
+    "type": "object"
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "stage": 1,
+    "test_date": "2026-11-28T11:21:22.111417+00:00",
+    "attempts": 144,
+    "calls": 269,
+    "tokens": 4001880,
+    "cost_usd": 6.9684435,
+    "mean_seconds": 10.64942
+  },
+  {
+    "stage": 2,
+    "test_date": "2026-11-28T18:58:35.729347+00:00",
+    "attempts": 144,
+    "calls": 262,
+    "tokens": 3892888,
+    "cost_usd": 6.8170592,
+    "mean_seconds": 10.94724
+  },
+  {
+    "stage": 3,
+    "test_date": "2026-12-10",
+    "attempts": 144,
+    "calls": 277,
+    "tokens": 6599985,
+    "cost_usd": 1.7731153,
+    "mean_seconds": 11.06001
+  }
+]

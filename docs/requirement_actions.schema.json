@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "anyOf": [
+            {
+              "enum": [
+                "destination",
+                "has_car",
+                "commute_mode",
+                "parking",
+                "occupants",
+                "living_arrangement",
+                "rental_scope",
+                "layout",
+                "private_bathroom",
+                "max_bedrooms",
+                "max_bathrooms",
+                "shared_occupancy_limit",
+                "ideal_budget",
+                "budget_cap",
+                "ideal_commute",
+                "commute_cap",
+                "move_in",
+                "lease_months",
+                "laundry_in_unit",
+                "laundry_available",
+                "cats_allowed",
+                "dogs_allowed",
+                "elevator",
+                "air_conditioning",
+                "accessible",
+                "priorities",
+                "concessions",
+                "exploration_selection",
+                "pets",
+                "preferred_areas",
+                "rent_split",
+                "commute_transit",
+                "commute_walk",
+                "commute_drive",
+                "commute_bicycle"
+              ],
+              "type": "string"
+            },
+            {
+              "pattern": "^custom:[a-z][a-z0-9_]{0,47}$",
+              "type": "string"
+            }
+          ],
+          "title": "Field"
+        },
+        "operation": {
+          "default": "set",
+          "enum": [
+            "set",
+            "withdraw",
+            "skip",
+            "uncertain",
+            "explore"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "card",
+            "user_quote",
+            "system_inference"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "explicit_change": {
+          "default": false,
+          "title": "Explicit Change",
+          "type": "boolean"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        }
+      },
+      "required": [
+        "field",
+        "source"
+      ],
+      "title": "Change",
+      "type": "object"
+    },
+    "ClarifyAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "ask_clarification",
+          "title": "Action",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "anyOf": [
+              {
+                "enum": [
+                  "destination",
+                  "has_car",
+                  "commute_mode",
+                  "parking",
+                  "occupants",
+                  "living_arrangement",
+                  "rental_scope",
+                  "layout",
+                  "private_bathroom",
+                  "max_bedrooms",
+                  "max_bathrooms",
+                  "shared_occupancy_limit",
+                  "ideal_budget",
+                  "budget_cap",
+                  "ideal_commute",
+                  "commute_cap",
+                  "move_in",
+                  "lease_months",
+                  "laundry_in_unit",
+                  "laundry_available",
+                  "cats_allowed",
+                  "dogs_allowed",
+                  "elevator",
+                  "air_conditioning",
+                  "accessible",
+                  "priorities",
+                  "concessions",
+                  "exploration_selection",
+                  "pets",
+                  "preferred_areas",
+                  "rent_split",
+                  "commute_transit",
+                  "commute_walk",
+                  "commute_drive",
+                  "commute_bicycle"
+                ],
+                "type": "string"
+              },
+              {
+                "pattern": "^custom:[a-z][a-z0-9_]{0,47}$",
+                "type": "string"
+              }
+            ]
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        },
+        "question": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "fields",
+        "question"
+      ],
+      "title": "ClarifyAction",
+      "type": "object"
+    },
+    "CompareAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "request_comparison",
+          "title": "Action",
+          "type": "string"
+        },
+        "state_version": {
+          "minimum": 0,
+          "title": "State Version",
+          "type": "integer"
+        },
+        "listing_ids": {
+          "items": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_.:/-]+$",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 2,
+          "title": "Listing Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "state_version",
+        "listing_ids"
+      ],
+      "title": "CompareAction",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "OverviewAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "request_market_overview",
+          "title": "Action",
+          "type": "string"
+        },
+        "state_version": {
+          "minimum": 0,
+          "title": "State Version",
+          "type": "integer"
+        },
+        "market_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Market Ref"
+        },
+        "purpose": {
+          "const": "exploration",
+          "default": "exploration",
+          "title": "Purpose",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "state_version"
+      ],
+      "title": "OverviewAction",
+      "type": "object"
+    },
+    "RecommendAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "request_recommendations",
+          "title": "Action",
+          "type": "string"
+        },
+        "state_version": {
+          "minimum": 0,
+          "title": "State Version",
+          "type": "integer"
+        },
+        "inventory": {
+          "const": "verified_current",
+          "default": "verified_current",
+          "title": "Inventory",
+          "type": "string"
+        },
+        "allow_relaxation": {
+          "const": false,
+          "default": false,
+          "title": "Allow Relaxation",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "state_version"
+      ],
+      "title": "RecommendAction",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "description": "Opaque references to a scenario; no duplicated addresses or free-text history.",
+      "properties": {
+        "market_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Market Ref"
+        },
+        "destination_version": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destination Version"
+        },
+        "commute_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "transit",
+                "walk",
+                "bicycle",
+                "drive",
+                "compare"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commute Mode"
+        },
+        "scenario_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario Ref"
+        }
+      },
+      "title": "Scope",
+      "type": "object"
+    },
+    "UpdateAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "update_requirements",
+          "title": "Action",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/UpdateRequest"
+        }
+      },
+      "required": [
+        "action",
+        "request"
+      ],
+      "title": "UpdateAction",
+      "type": "object"
+    },
+    "UpdateRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:/-]+$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "expected_version": {
+          "minimum": 0,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Changes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "request_id",
+        "expected_version",
+        "changes"
+      ],
+      "title": "UpdateRequest",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "ask_clarification": "#/$defs/ClarifyAction",
+      "request_comparison": "#/$defs/CompareAction",
+      "request_market_overview": "#/$defs/OverviewAction",
+      "request_recommendations": "#/$defs/RecommendAction",
+      "update_requirements": "#/$defs/UpdateAction"
+    },
+    "propertyName": "action"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/UpdateAction"
+    },
+    {
+      "$ref": "#/$defs/ClarifyAction"
+    },
+    {
+      "$ref": "#/$defs/OverviewAction"
+    },
+    {
+      "$ref": "#/$defs/RecommendAction"
+    },
+    {
+      "$ref": "#/$defs/CompareAction"
+    }
+  ]
+}

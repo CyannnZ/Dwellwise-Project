@@ -1,0 +1,11 @@
+{
+  "case_id": "H_DEMO_01",
+  "data_mode": "synthetic_fixture",
+  "response_language": "en",
+  "user_input": "I'm looking for a place in Queens and haven't decided on a budget. I'll live alone; I'm open to a whole unit or a private room for now. How should I search next?",
+  "initial_state": {"version": 0, "budget": null, "commute_mode": null, "move_in": null, "priority": null},
+  "evidence": [
+    {"id": "SYNTHETIC_CONTEXT_01", "kind": "synthetic_fixture", "text": "Known search area: Queens. No specific listings, rent statistics, routes or current availability evidence yet. Whole units and private rooms can be explored separately, with no price cap."}
+  ],
+  "evaluator_notes": "Hand-written synthetic demo, not a model result. Checks whether it allows exploring with an unknown budget, keeps rooms and whole units apart, and avoids inventing listings or prices. This field is not part of the exported input."
+}

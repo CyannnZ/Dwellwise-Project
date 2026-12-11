@@ -1,0 +1,2 @@
+"""Shared presentation labels; no preference defaults or inference."""
+LABELS = {'rent': 'advertised rent', 'monthly_cost': 'full monthly cost', 'bedrooms': 'bedrooms', 'bathrooms': 'bathrooms', 'area_sqft': 'area', 'commute_minutes': 'commute', 'laundry_in_unit': 'in-unit laundry', 'cats_allowed': 'cats allowed', 'dogs_allowed': 'dogs allowed', 'parking': 'parking', 'quiet': 'quiet', 'sunlight': 'sunlight', 'move_in_date': 'move-in date', 'lease_months': 'lease length', 'rental_scope': 'whole unit / shared'}

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-10",
+  "nonsearch_turns": 21,
+  "nonsearch_median": 9.26,
+  "search_median": 86.12,
+  "profiles": [
+    {
+      "key": "A",
+      "typed": 8,
+      "all_completed": true,
+      "search_seconds": 86.12,
+      "leads": 2,
+      "unit_and_base": 0,
+      "verified_fit": 0,
+      "reload": true,
+      "relogin": true
+    },
+    {
+      "key": "B",
+      "typed": 8,
+      "all_completed": true,
+      "search_seconds": 80.58,
+      "leads": 1,
+      "unit_and_base": 0,
+      "verified_fit": 0,
+      "reload": true,
+      "relogin": true
+    },
+    {
+      "key": "C",
+      "typed": 8,
+      "all_completed": true,
+      "search_seconds": 104.12,
+      "leads": 3,
+      "unit_and_base": 1,
+      "verified_fit": 0,
+      "reload": true,
+      "relogin": true
+    }
+  ],
+  "lic": [
+    {
+      "key": "L1",
+      "typed": 2,
+      "all_completed": true,
+      "search_seconds": 115.1,
+      "leads": 2,
+      "unit_and_base": 0,
+      "verified_fit": 0,
+      "reload": true,
+      "relogin": true
+    },
+    {
+      "key": "L2",
+      "typed": 2,
+      "all_completed": true,
+      "search_seconds": 96.64,
+      "leads": 2,
+      "unit_and_base": 0,
+      "verified_fit": 0,
+      "reload": true,
+      "relogin": true
+    },
+    {
+      "key": "L3",
+      "typed": 2,
+      "all_completed": true,
+      "search_seconds": 121.83,
+      "leads": 6,
+      "unit_and_base": 4,
+      "verified_fit": 4,
+      "reload": true,
+      "relogin": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+/** Navigation catalogue, not a claim that rental inventory is available. */
+export const citiesByState:Record<string,string[]> = {
+  Alabama:['Birmingham','Huntsville','Montgomery'],Alaska:['Anchorage','Fairbanks','Juneau'],
+  Arizona:['Phoenix','Tucson','Scottsdale'],Arkansas:['Little Rock','Fayetteville'],
+  California:['Los Angeles','San Francisco','San Diego','Sacramento','San Jose'],Colorado:['Denver','Boulder','Colorado Springs'],
+  Connecticut:['Hartford','New Haven','Stamford'],Delaware:['Wilmington','Dover'],
+  'District of Columbia':['Washington, DC'],Florida:['Miami','Orlando','Tampa','Jacksonville'],
+  Georgia:['Atlanta','Savannah','Athens'],Hawaii:['Honolulu','Hilo'],Idaho:['Boise','Idaho Falls'],
+  Illinois:['Chicago','Springfield','Champaign'],Indiana:['Indianapolis','Bloomington'],Iowa:['Des Moines','Iowa City'],
+  Kansas:['Wichita','Topeka','Lawrence'],Kentucky:['Louisville','Lexington'],Louisiana:['New Orleans','Baton Rouge'],
+  Maine:['Portland','Augusta'],Maryland:['Baltimore','Annapolis'],Massachusetts:['Boston','Cambridge','Worcester'],
+  Michigan:['Detroit','Ann Arbor','Grand Rapids'],Minnesota:['Minneapolis','Saint Paul','Rochester'],
+  Mississippi:['Jackson','Oxford'],Missouri:['Kansas City','St. Louis','Columbia'],Montana:['Billings','Bozeman','Helena'],
+  Nebraska:['Omaha','Lincoln'],Nevada:['Las Vegas','Reno'], 'New Hampshire':['Manchester','Concord','Portsmouth'],
+  'New Jersey':['Newark','Jersey City','Princeton'],'New Mexico':['Albuquerque','Santa Fe'],
+  'New York':['New York','Buffalo','Rochester','Albany','Syracuse'],
+  'North Carolina':['Charlotte','Raleigh','Durham'],'North Dakota':['Fargo','Bismarck'],
+  Ohio:['Columbus','Cleveland','Cincinnati'],Oklahoma:['Oklahoma City','Tulsa'],Oregon:['Portland','Eugene','Salem'],
+  Pennsylvania:['Philadelphia','Pittsburgh','Harrisburg'],'Rhode Island':['Providence','Newport'],
+  'South Carolina':['Charleston','Columbia','Greenville'],'South Dakota':['Sioux Falls','Rapid City'],
+  Tennessee:['Nashville','Memphis','Knoxville'],Texas:['Austin','Houston','Dallas','San Antonio'],
+  Utah:['Salt Lake City','Provo'],Vermont:['Burlington','Montpelier'],Virginia:['Richmond','Arlington','Virginia Beach'],
+  Washington:['Seattle','Spokane','Tacoma'],'West Virginia':['Charleston','Morgantown'],Wisconsin:['Madison','Milwaukee'],Wyoming:['Cheyenne','Laramie','Jackson'],
+};
+export const cityEnabled=(state:string,city:string)=>state==='New York'&&city==='New York';

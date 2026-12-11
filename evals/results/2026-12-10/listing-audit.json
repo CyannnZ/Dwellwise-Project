@@ -1,0 +1,50 @@
+[
+  {
+    "id": "A1",
+    "profile": "A",
+    "tier": "static",
+    "rent_confirmed": true,
+    "unit_confirmed": null,
+    "label": "missing_info"
+  },
+  {
+    "id": "A2",
+    "profile": "A",
+    "tier": "provider",
+    "rent_confirmed": null,
+    "unit_confirmed": null,
+    "label": "missing_info"
+  },
+  {
+    "id": "B1",
+    "profile": "B",
+    "tier": "provider",
+    "rent_confirmed": null,
+    "unit_confirmed": null,
+    "label": "missing_info"
+  },
+  {
+    "id": "C1",
+    "profile": "C",
+    "tier": "rendered",
+    "rent_confirmed": true,
+    "unit_confirmed": true,
+    "label": "missing_info"
+  },
+  {
+    "id": "C2",
+    "profile": "C",
+    "tier": "provider",
+    "rent_confirmed": null,
+    "unit_confirmed": null,
+    "label": "missing_info"
+  },
+  {
+    "id": "C3",
+    "profile": "C",
+    "tier": "provider",
+    "rent_confirmed": null,
+    "unit_confirmed": null,
+    "label": "missing_info"
+  }
+]

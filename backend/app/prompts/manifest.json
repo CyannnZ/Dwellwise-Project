@@ -1,0 +1,20 @@
+{
+  "schema_version": "dwellwise.prompt_manifest.v1",
+  "version": "2026-12-10.3",
+  "variants": [
+    {
+      "variant_id": "baseline",
+      "system_file": "system.md",
+      "style_file": "response_style_baseline.md",
+      "examples_file": "response_examples.jsonl",
+      "constraints_file": "constraints.md"
+    },
+    {
+      "variant_id": "conversational",
+      "system_file": "system.md",
+      "style_file": "response_style.md",
+      "examples_file": "response_examples.jsonl",
+      "constraints_file": "constraints.md"
+    }
+  ]
+}

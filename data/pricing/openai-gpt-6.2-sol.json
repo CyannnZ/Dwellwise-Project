@@ -1,0 +1,7 @@
+{
+  "model": "gpt-6.2-sol",
+  "version": "openai-standard-short-context-2026-11-25",
+  "input_per_million": "2.00",
+  "cached_input_per_million": "0.10",
+  "output_per_million": "10.00"
+}

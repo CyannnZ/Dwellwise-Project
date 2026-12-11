@@ -1,0 +1,3070 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ChangeEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "request_id": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:/-]+$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "anyOf": [
+              {
+                "enum": [
+                  "destination",
+                  "has_car",
+                  "commute_mode",
+                  "parking",
+                  "occupants",
+                  "living_arrangement",
+                  "rental_scope",
+                  "layout",
+                  "private_bathroom",
+                  "max_bedrooms",
+                  "max_bathrooms",
+                  "shared_occupancy_limit",
+                  "ideal_budget",
+                  "budget_cap",
+                  "ideal_commute",
+                  "commute_cap",
+                  "move_in",
+                  "lease_months",
+                  "laundry_in_unit",
+                  "laundry_available",
+                  "cats_allowed",
+                  "dogs_allowed",
+                  "elevator",
+                  "air_conditioning",
+                  "accessible",
+                  "priorities",
+                  "concessions",
+                  "exploration_selection",
+                  "pets",
+                  "preferred_areas",
+                  "rent_split",
+                  "commute_transit",
+                  "commute_walk",
+                  "commute_drive",
+                  "commute_bicycle"
+                ],
+                "type": "string"
+              },
+              {
+                "pattern": "^custom:[a-z][a-z0-9_]{0,47}$",
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "operations": {
+          "items": {
+            "enum": [
+              "set",
+              "withdraw",
+              "skip",
+              "uncertain",
+              "explore"
+            ],
+            "type": "string"
+          },
+          "title": "Operations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "request_id",
+        "updated_at",
+        "fields",
+        "operations"
+      ],
+      "title": "ChangeEvent",
+      "type": "object"
+    },
+    "CommuteTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "minutes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "gt": 0,
+          "le": 240,
+          "title": "Minutes"
+        },
+        "comparison": {
+          "default": "lt",
+          "enum": [
+            "lt",
+            "lte"
+          ],
+          "title": "Comparison",
+          "type": "string"
+        }
+      },
+      "required": [
+        "minutes"
+      ],
+      "title": "CommuteTarget",
+      "type": "object"
+    },
+    "Concession": {
+      "additionalProperties": false,
+      "properties": {
+        "if_field": {
+          "enum": [
+            "laundry_available",
+            "laundry_in_unit",
+            "parking",
+            "cats_allowed",
+            "dogs_allowed",
+            "elevator",
+            "air_conditioning",
+            "accessible"
+          ],
+          "title": "If Field",
+          "type": "string"
+        },
+        "equals": {
+          "title": "Equals",
+          "type": "boolean"
+        },
+        "relax_field": {
+          "enum": [
+            "ideal_budget",
+            "ideal_commute"
+          ],
+          "title": "Relax Field",
+          "type": "string"
+        },
+        "extra": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "gt": 0,
+          "title": "Extra"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "enum": [
+                "USD",
+                "CAD",
+                "EUR",
+                "GBP",
+                "CNY"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        }
+      },
+      "required": [
+        "if_field",
+        "equals",
+        "relax_field",
+        "extra"
+      ],
+      "title": "Concession",
+      "type": "object"
+    },
+    "CustomCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "description"
+      ],
+      "title": "CustomCondition",
+      "type": "object"
+    },
+    "Destination": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Address",
+          "type": "string"
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "enum": [
+                "work",
+                "school",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purpose"
+        }
+      },
+      "required": [
+        "address"
+      ],
+      "title": "Destination",
+      "type": "object"
+    },
+    "Layout": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted": {
+          "items": {
+            "enum": [
+              "studio",
+              "one_bedroom",
+              "two_bedroom",
+              "three_plus"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Accepted",
+          "type": "array"
+        },
+        "excluded": {
+          "items": {
+            "enum": [
+              "studio",
+              "one_bedroom",
+              "two_bedroom",
+              "three_plus"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Excluded",
+          "type": "array"
+        }
+      },
+      "title": "Layout",
+      "type": "object"
+    },
+    "Money": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "gt": 0,
+          "title": "Amount"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "CAD",
+            "EUR",
+            "GBP",
+            "CNY"
+          ],
+          "title": "Currency",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "monthly_rent",
+            "monthly_total"
+          ],
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "basis"
+      ],
+      "title": "Money",
+      "type": "object"
+    },
+    "MoveIn": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "earliest": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Earliest"
+        },
+        "latest": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latest"
+        }
+      },
+      "title": "MoveIn",
+      "type": "object"
+    },
+    "OccupancyLimit": {
+      "additionalProperties": false,
+      "properties": {
+        "max_people": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Max People",
+          "type": "integer"
+        },
+        "count_basis": {
+          "enum": [
+            "total_occupants",
+            "other_housemates"
+          ],
+          "title": "Count Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "max_people",
+        "count_basis"
+      ],
+      "title": "OccupancyLimit",
+      "type": "object"
+    },
+    "Priority": {
+      "additionalProperties": false,
+      "properties": {
+        "higher": {
+          "anyOf": [
+            {
+              "enum": [
+                "destination",
+                "has_car",
+                "commute_mode",
+                "parking",
+                "occupants",
+                "living_arrangement",
+                "rental_scope",
+                "layout",
+                "private_bathroom",
+                "max_bedrooms",
+                "max_bathrooms",
+                "shared_occupancy_limit",
+                "ideal_budget",
+                "budget_cap",
+                "ideal_commute",
+                "commute_cap",
+                "move_in",
+                "lease_months",
+                "laundry_in_unit",
+                "laundry_available",
+                "cats_allowed",
+                "dogs_allowed",
+                "elevator",
+                "air_conditioning",
+                "accessible",
+                "priorities",
+                "concessions",
+                "exploration_selection",
+                "pets",
+                "preferred_areas",
+                "rent_split",
+                "commute_transit",
+                "commute_walk",
+                "commute_drive",
+                "commute_bicycle"
+              ],
+              "type": "string"
+            },
+            {
+              "pattern": "^custom:[a-z][a-z0-9_]{0,47}$",
+              "type": "string"
+            }
+          ],
+          "title": "Higher"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "enum": [
+                "destination",
+                "has_car",
+                "commute_mode",
+                "parking",
+                "occupants",
+                "living_arrangement",
+                "rental_scope",
+                "layout",
+                "private_bathroom",
+                "max_bedrooms",
+                "max_bathrooms",
+                "shared_occupancy_limit",
+                "ideal_budget",
+                "budget_cap",
+                "ideal_commute",
+                "commute_cap",
+                "move_in",
+                "lease_months",
+                "laundry_in_unit",
+                "laundry_available",
+                "cats_allowed",
+                "dogs_allowed",
+                "elevator",
+                "air_conditioning",
+                "accessible",
+                "priorities",
+                "concessions",
+                "exploration_selection",
+                "pets",
+                "preferred_areas",
+                "rent_split",
+                "commute_transit",
+                "commute_walk",
+                "commute_drive",
+                "commute_bicycle"
+              ],
+              "type": "string"
+            },
+            {
+              "pattern": "^custom:[a-z][a-z0-9_]{0,47}$",
+              "type": "string"
+            }
+          ],
+          "title": "Lower"
+        }
+      },
+      "required": [
+        "higher",
+        "lower"
+      ],
+      "title": "Priority",
+      "type": "object"
+    },
+    "RentSplit": {
+      "additionalProperties": false,
+      "description": "How co-renters divide the rent between themselves. Household context, never a listing fact.",
+      "properties": {
+        "method": {
+          "enum": [
+            "equal",
+            "by_room_size",
+            "by_income",
+            "fixed_shares",
+            "other"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "title": "RentSplit",
+      "type": "object"
+    },
+    "RequirementState_Annotated_Union_Annotated_int__Strict_strict_True____Annotated_float__Strict_strict_True_____FieldInfo_annotation_NoneType__required_True__metadata__Gt_gt_0_____": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "gt": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Annotated[Union[Annotated[int, Strict(strict=True)], Annotated[float, Strict(strict=True)]], FieldInfo(annotation=NoneType, required=True, metadata=[Gt(gt=0)])]]",
+      "type": "object"
+    },
+    "RequirementState_Annotated_Union_Annotated_int__Strict_strict_True____Annotated_float__Strict_strict_True_____FieldInfo_annotation_NoneType__required_True__metadata__Gt_gt_0_____FieldInfo_annotation_NoneType__required_True__metadata__Le_le_30_____": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "gt": 0,
+              "le": 30
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Annotated[Union[Annotated[int, Strict(strict=True)], Annotated[float, Strict(strict=True)]], FieldInfo(annotation=NoneType, required=True, metadata=[Gt(gt=0)]), FieldInfo(annotation=NoneType, required=True, metadata=[Le(le=30)])]]",
+      "type": "object"
+    },
+    "RequirementState_Annotated_bool__Strict_strict_True___": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Annotated[bool, Strict(strict=True)]]",
+      "type": "object"
+    },
+    "RequirementState_Annotated_int__Strict_strict_True___FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0___Le_le_30_____": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Annotated[int, Strict(strict=True), FieldInfo(annotation=NoneType, required=True, metadata=[Ge(ge=0), Le(le=30)])]]",
+      "type": "object"
+    },
+    "RequirementState_Annotated_int__Strict_strict_True___FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_1___Le_le_120_____": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 120,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Annotated[int, Strict(strict=True), FieldInfo(annotation=NoneType, required=True, metadata=[Ge(ge=1), Le(le=120)])]]",
+      "type": "object"
+    },
+    "RequirementState_Annotated_int__Strict_strict_True___FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_1___Le_le_30_____": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Annotated[int, Strict(strict=True), FieldInfo(annotation=NoneType, required=True, metadata=[Ge(ge=1), Le(le=30)])]]",
+      "type": "object"
+    },
+    "RequirementState_Annotated_list_Annotated_str__FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_1___MaxLen_max_length_80_______FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_1___MaxLen_max_length_8_____": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 80,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Annotated[list[Annotated[str, FieldInfo(annotation=NoneType, required=True, metadata=[MinLen(min_length=1), MaxLen(max_length=80)])]], FieldInfo(annotation=NoneType, required=True, metadata=[MinLen(min_length=1), MaxLen(max_length=8)])]]",
+      "type": "object"
+    },
+    "RequirementState_Annotated_list_Concession___FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_1___MaxLen_max_length_32_____": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Concession"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Annotated[list[Concession], FieldInfo(annotation=NoneType, required=True, metadata=[MinLen(min_length=1), MaxLen(max_length=32)])]]",
+      "type": "object"
+    },
+    "RequirementState_Annotated_list_Priority___FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_1___MaxLen_max_length_32_____": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Priority"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Annotated[list[Priority], FieldInfo(annotation=NoneType, required=True, metadata=[MinLen(min_length=1), MaxLen(max_length=32)])]]",
+      "type": "object"
+    },
+    "RequirementState_Annotated_str__FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_1___MaxLen_max_length_96____PydanticGeneralMetadata_pattern____a-zA-Z0-9____________": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Annotated[str, FieldInfo(annotation=NoneType, required=True, metadata=[MinLen(min_length=1), MaxLen(max_length=96), _PydanticGeneralMetadata(pattern='^[a-zA-Z0-9_.:/-]+$')])]]",
+      "type": "object"
+    },
+    "RequirementState_CommuteTarget_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CommuteTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[CommuteTarget]",
+      "type": "object"
+    },
+    "RequirementState_CustomCondition_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CustomCondition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[CustomCondition]",
+      "type": "object"
+    },
+    "RequirementState_Destination_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Destination"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Destination]",
+      "type": "object"
+    },
+    "RequirementState_Layout_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Layout"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Layout]",
+      "type": "object"
+    },
+    "RequirementState_Literal__alone____partner____family____roommates___": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "enum": [
+                "alone",
+                "partner",
+                "family",
+                "roommates"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Literal['alone', 'partner', 'family', 'roommates']]",
+      "type": "object"
+    },
+    "RequirementState_Literal__whole_unit____shared____either___": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "enum": [
+                "whole_unit",
+                "shared",
+                "either"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Literal['whole_unit', 'shared', 'either']]",
+      "type": "object"
+    },
+    "RequirementState_Literal__yes____no___": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Literal['yes', 'no']]",
+      "type": "object"
+    },
+    "RequirementState_Money_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Money]",
+      "type": "object"
+    },
+    "RequirementState_MoveIn_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MoveIn"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[MoveIn]",
+      "type": "object"
+    },
+    "RequirementState_OccupancyLimit_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OccupancyLimit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[OccupancyLimit]",
+      "type": "object"
+    },
+    "RequirementState_RentSplit_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RentSplit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[RentSplit]",
+      "type": "object"
+    },
+    "RequirementState_Union_Literal__transit____walk____bicycle____drive____compare____Annotated_list_Literal__transit____walk____bicycle____drive_____FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_2___MaxLen_max_length_4_____AfterValidator___": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "enum": [
+                "transit",
+                "walk",
+                "bicycle",
+                "drive",
+                "compare"
+              ],
+              "type": "string"
+            },
+            {
+              "items": {
+                "enum": [
+                  "transit",
+                  "walk",
+                  "bicycle",
+                  "drive"
+                ],
+                "type": "string"
+              },
+              "maxItems": 4,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "hard",
+            "soft",
+            "exploration",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "user_quote",
+                "system_inference"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "unset",
+          "enum": [
+            "unset",
+            "active",
+            "skipped",
+            "uncertain",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "version": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "title": "RequirementState[Union[Literal['transit', 'walk', 'bicycle', 'drive', 'compare'], Annotated[list[Literal['transit', 'walk', 'bicycle', 'drive']], FieldInfo(annotation=NoneType, required=True, metadata=[MinLen(min_length=2), MaxLen(max_length=4)]), AfterValidator]]]",
+      "type": "object"
+    },
+    "Requirements": {
+      "additionalProperties": {
+        "$ref": "#/$defs/RequirementState_CustomCondition_"
+      },
+      "properties": {
+        "pets": {
+          "$ref": "#/$defs/RequirementState_Annotated_bool__Strict_strict_True___"
+        },
+        "commute_transit": {
+          "$ref": "#/$defs/RequirementState_CommuteTarget_"
+        },
+        "commute_walk": {
+          "$ref": "#/$defs/RequirementState_CommuteTarget_"
+        },
+        "commute_drive": {
+          "$ref": "#/$defs/RequirementState_CommuteTarget_"
+        },
+        "commute_bicycle": {
+          "$ref": "#/$defs/RequirementState_CommuteTarget_"
+        },
+        "destination": {
+          "$ref": "#/$defs/RequirementState_Destination_"
+        },
+        "has_car": {
+          "$ref": "#/$defs/RequirementState_Literal__yes____no___"
+        },
+        "commute_mode": {
+          "$ref": "#/$defs/RequirementState_Union_Literal__transit____walk____bicycle____drive____compare____Annotated_list_Literal__transit____walk____bicycle____drive_____FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_2___MaxLen_max_length_4_____AfterValidator___"
+        },
+        "parking": {
+          "$ref": "#/$defs/RequirementState_Annotated_bool__Strict_strict_True___"
+        },
+        "occupants": {
+          "$ref": "#/$defs/RequirementState_Annotated_int__Strict_strict_True___FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_1___Le_le_30_____"
+        },
+        "living_arrangement": {
+          "$ref": "#/$defs/RequirementState_Literal__alone____partner____family____roommates___"
+        },
+        "rental_scope": {
+          "$ref": "#/$defs/RequirementState_Literal__whole_unit____shared____either___"
+        },
+        "layout": {
+          "$ref": "#/$defs/RequirementState_Layout_"
+        },
+        "private_bathroom": {
+          "$ref": "#/$defs/RequirementState_Annotated_bool__Strict_strict_True___"
+        },
+        "max_bedrooms": {
+          "$ref": "#/$defs/RequirementState_Annotated_int__Strict_strict_True___FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_0___Le_le_30_____"
+        },
+        "max_bathrooms": {
+          "$ref": "#/$defs/RequirementState_Annotated_Union_Annotated_int__Strict_strict_True____Annotated_float__Strict_strict_True_____FieldInfo_annotation_NoneType__required_True__metadata__Gt_gt_0_____FieldInfo_annotation_NoneType__required_True__metadata__Le_le_30_____"
+        },
+        "shared_occupancy_limit": {
+          "$ref": "#/$defs/RequirementState_OccupancyLimit_"
+        },
+        "ideal_budget": {
+          "$ref": "#/$defs/RequirementState_Money_"
+        },
+        "budget_cap": {
+          "$ref": "#/$defs/RequirementState_Money_"
+        },
+        "ideal_commute": {
+          "$ref": "#/$defs/RequirementState_Annotated_Union_Annotated_int__Strict_strict_True____Annotated_float__Strict_strict_True_____FieldInfo_annotation_NoneType__required_True__metadata__Gt_gt_0_____"
+        },
+        "commute_cap": {
+          "$ref": "#/$defs/RequirementState_Annotated_Union_Annotated_int__Strict_strict_True____Annotated_float__Strict_strict_True_____FieldInfo_annotation_NoneType__required_True__metadata__Gt_gt_0_____"
+        },
+        "move_in": {
+          "$ref": "#/$defs/RequirementState_MoveIn_"
+        },
+        "lease_months": {
+          "$ref": "#/$defs/RequirementState_Annotated_int__Strict_strict_True___FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_1___Le_le_120_____"
+        },
+        "laundry_in_unit": {
+          "$ref": "#/$defs/RequirementState_Annotated_bool__Strict_strict_True___"
+        },
+        "laundry_available": {
+          "$ref": "#/$defs/RequirementState_Annotated_bool__Strict_strict_True___"
+        },
+        "cats_allowed": {
+          "$ref": "#/$defs/RequirementState_Annotated_bool__Strict_strict_True___"
+        },
+        "dogs_allowed": {
+          "$ref": "#/$defs/RequirementState_Annotated_bool__Strict_strict_True___"
+        },
+        "elevator": {
+          "$ref": "#/$defs/RequirementState_Annotated_bool__Strict_strict_True___"
+        },
+        "air_conditioning": {
+          "$ref": "#/$defs/RequirementState_Annotated_bool__Strict_strict_True___"
+        },
+        "accessible": {
+          "$ref": "#/$defs/RequirementState_Annotated_bool__Strict_strict_True___"
+        },
+        "priorities": {
+          "$ref": "#/$defs/RequirementState_Annotated_list_Priority___FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_1___MaxLen_max_length_32_____"
+        },
+        "concessions": {
+          "$ref": "#/$defs/RequirementState_Annotated_list_Concession___FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_1___MaxLen_max_length_32_____"
+        },
+        "exploration_selection": {
+          "$ref": "#/$defs/RequirementState_Annotated_str__FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_1___MaxLen_max_length_96____PydanticGeneralMetadata_pattern____a-zA-Z0-9____________"
+        },
+        "preferred_areas": {
+          "$ref": "#/$defs/RequirementState_Annotated_list_Annotated_str__FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_1___MaxLen_max_length_80_______FieldInfo_annotation_NoneType__required_True__metadata__MinLen_min_length_1___MaxLen_max_length_8_____"
+        },
+        "rent_split": {
+          "$ref": "#/$defs/RequirementState_RentSplit_"
+        }
+      },
+      "title": "Requirements",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "description": "Opaque references to a scenario; no duplicated addresses or free-text history.",
+      "properties": {
+        "market_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Market Ref"
+        },
+        "destination_version": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destination Version"
+        },
+        "commute_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "transit",
+                "walk",
+                "bicycle",
+                "drive",
+                "compare"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commute Mode"
+        },
+        "scenario_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario Ref"
+        }
+      },
+      "title": "Scope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "dwellwise.requirements.v1",
+      "default": "dwellwise.requirements.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "version": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Version",
+      "type": "integer"
+    },
+    "requirements": {
+      "$ref": "#/$defs/Requirements"
+    },
+    "history": {
+      "items": {
+        "$ref": "#/$defs/ChangeEvent"
+      },
+      "title": "History",
+      "type": "array"
+    },
+    "receipts": {
+      "patternProperties": {
+        "^[a-zA-Z0-9_.:/-]+$": {
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 96,
+        "minLength": 1
+      },
+      "title": "Receipts",
+      "type": "object"
+    }
+  },
+  "title": "RequirementDocument",
+  "type": "object"
+}

@@ -1,0 +1,52 @@
+.commute-comparison {
+  container-type: inline-size;
+  margin: 16px 0;
+  border: 1px solid #dce4dd;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  color: #25372f;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: normal;
+}
+.commute-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  padding: 16px 18px;
+}
+.commute-heading strong, .commute-comparison thead span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.commute-heading strong { font-size: 16px; }
+.commute-heading svg { flex: none; }
+.commute-heading span { font-size: 13px; color: #596e61; }
+.commute-comparison table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.commute-comparison th, .commute-comparison td {
+  padding: 14px 4px;
+  border-top: 1px solid #e1e7e1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.commute-comparison th:first-child { text-align: left; padding-left: 18px; }
+.commute-comparison thead { background: #f2f6f1; color: #405e4c; }
+.commute-comparison thead th { padding-block: 10px; font-size: 14px; }
+.commute-comparison thead span { justify-content: center; }
+.commute-comparison tbody th { font-weight: 500; }
+.commute-comparison tbody a { color: #23664c; text-decoration: underline; text-underline-offset: 3px; }
+.commute-comparison td { white-space: nowrap; }
+.commute-comparison td span { color: #839388; }
+@container (max-width: 520px) {
+  .commute-heading { padding: 12px; flex-direction: column; align-items: start; }
+  .commute-heading strong { font-size: 15px; }
+  .commute-heading span { font-size: 12px; }
+  .commute-comparison th:first-child { padding-left: 10px; }
+  .commute-comparison thead span { flex-direction: column; gap: 3px; }
+  .commute-comparison thead th { font-size: 12px; }
+  .commute-comparison tbody :is(th,td) { font-size: clamp(11px, 3.8cqi, 14px); padding-block: 12px; }
+}

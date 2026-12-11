@@ -1,0 +1,302 @@
+[
+  {
+    "case": "D01",
+    "attempt": 1,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46540,
+    "cost_usd": 0.0132272,
+    "latency_ms": 12094,
+    "failed_checks": []
+  },
+  {
+    "case": "D01",
+    "attempt": 2,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46211,
+    "cost_usd": 0.0122012,
+    "latency_ms": 11047,
+    "failed_checks": []
+  },
+  {
+    "case": "D01",
+    "attempt": 3,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46158,
+    "cost_usd": 0.0115836,
+    "latency_ms": 11359,
+    "failed_checks": []
+  },
+  {
+    "case": "D02",
+    "attempt": 1,
+    "passed": true,
+    "model_calls": 1,
+    "tokens": 22814,
+    "cost_usd": 0.0054565,
+    "latency_ms": 7125,
+    "failed_checks": []
+  },
+  {
+    "case": "D02",
+    "attempt": 2,
+    "passed": true,
+    "model_calls": 1,
+    "tokens": 22870,
+    "cost_usd": 0.0059925,
+    "latency_ms": 9734,
+    "failed_checks": []
+  },
+  {
+    "case": "D02",
+    "attempt": 3,
+    "passed": true,
+    "model_calls": 1,
+    "tokens": 22862,
+    "cost_usd": 0.0059685,
+    "latency_ms": 7063,
+    "failed_checks": []
+  },
+  {
+    "case": "D03",
+    "attempt": 1,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46155,
+    "cost_usd": 0.014399,
+    "latency_ms": 16735,
+    "failed_checks": []
+  },
+  {
+    "case": "D03",
+    "attempt": 2,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46140,
+    "cost_usd": 0.014113,
+    "latency_ms": 16235,
+    "failed_checks": []
+  },
+  {
+    "case": "D03",
+    "attempt": 3,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46168,
+    "cost_usd": 0.014369,
+    "latency_ms": 16531,
+    "failed_checks": []
+  },
+  {
+    "case": "D04",
+    "attempt": 1,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46291,
+    "cost_usd": 0.014367000000000001,
+    "latency_ms": 15875,
+    "failed_checks": []
+  },
+  {
+    "case": "D04",
+    "attempt": 2,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46115,
+    "cost_usd": 0.012871,
+    "latency_ms": 17032,
+    "failed_checks": []
+  },
+  {
+    "case": "D04",
+    "attempt": 3,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46136,
+    "cost_usd": 0.013065,
+    "latency_ms": 15672,
+    "failed_checks": []
+  },
+  {
+    "case": "D05",
+    "attempt": 1,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46256,
+    "cost_usd": 0.014505,
+    "latency_ms": 17360,
+    "failed_checks": []
+  },
+  {
+    "case": "D05",
+    "attempt": 2,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46243,
+    "cost_usd": 0.014983,
+    "latency_ms": 18640,
+    "failed_checks": []
+  },
+  {
+    "case": "D05",
+    "attempt": 3,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 46154,
+    "cost_usd": 0.014388999999999999,
+    "latency_ms": 17516,
+    "failed_checks": []
+  },
+  {
+    "case": "D06",
+    "attempt": 1,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45592,
+    "cost_usd": 0.010505,
+    "latency_ms": 10375,
+    "failed_checks": []
+  },
+  {
+    "case": "D06",
+    "attempt": 2,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45585,
+    "cost_usd": 0.010322999999999999,
+    "latency_ms": 10953,
+    "failed_checks": []
+  },
+  {
+    "case": "D06",
+    "attempt": 3,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45678,
+    "cost_usd": 0.011365,
+    "latency_ms": 12329,
+    "failed_checks": []
+  },
+  {
+    "case": "D07",
+    "attempt": 1,
+    "passed": true,
+    "model_calls": 1,
+    "tokens": 23033,
+    "cost_usd": 0.0075265,
+    "latency_ms": 8282,
+    "failed_checks": []
+  },
+  {
+    "case": "D07",
+    "attempt": 2,
+    "passed": true,
+    "model_calls": 1,
+    "tokens": 23102,
+    "cost_usd": 0.0081685,
+    "latency_ms": 9859,
+    "failed_checks": []
+  },
+  {
+    "case": "D07",
+    "attempt": 3,
+    "passed": true,
+    "model_calls": 1,
+    "tokens": 23095,
+    "cost_usd": 0.0081225,
+    "latency_ms": 11500,
+    "failed_checks": []
+  },
+  {
+    "case": "D08",
+    "attempt": 1,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45747,
+    "cost_usd": 0.011783,
+    "latency_ms": 12672,
+    "failed_checks": []
+  },
+  {
+    "case": "D08",
+    "attempt": 2,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45860,
+    "cost_usd": 0.012729,
+    "latency_ms": 14437,
+    "failed_checks": []
+  },
+  {
+    "case": "D08",
+    "attempt": 3,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45758,
+    "cost_usd": 0.011885,
+    "latency_ms": 13953,
+    "failed_checks": []
+  },
+  {
+    "case": "D09",
+    "attempt": 1,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45947,
+    "cost_usd": 0.012990999999999999,
+    "latency_ms": 12437,
+    "failed_checks": []
+  },
+  {
+    "case": "D09",
+    "attempt": 2,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45999,
+    "cost_usd": 0.013343,
+    "latency_ms": 13891,
+    "failed_checks": []
+  },
+  {
+    "case": "D09",
+    "attempt": 3,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45908,
+    "cost_usd": 0.012561,
+    "latency_ms": 14110,
+    "failed_checks": []
+  },
+  {
+    "case": "D10",
+    "attempt": 1,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45654,
+    "cost_usd": 0.011045,
+    "latency_ms": 10876,
+    "failed_checks": []
+  },
+  {
+    "case": "D10",
+    "attempt": 2,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45712,
+    "cost_usd": 0.011696999999999999,
+    "latency_ms": 12547,
+    "failed_checks": []
+  },
+  {
+    "case": "D10",
+    "attempt": 3,
+    "passed": true,
+    "model_calls": 2,
+    "tokens": 45590,
+    "cost_usd": 0.010557,
+    "latency_ms": 10047,
+    "failed_checks": []
+  }
+]

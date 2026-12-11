@@ -1,0 +1,26 @@
+{
+  "schema_version": "dwellwise.skill_manifest.v1",
+  "skills": [
+    {
+      "id": "listing_page_reading",
+      "version": "4",
+      "file": "listing_page_reading/SKILL.md",
+      "used_by": "backend/app/tools/web_search.py (hosted web_search instructions only)",
+      "approved_by": "project developer",
+      "approved_at": "2026-11-25",
+      "approval_basis": "Developer request in conversation: follow into a site's units/floor-plan pages to find prices instead of discarding; apartment/manager listings count as available; a private landlord's unstated availability is shown last with advice to confirm with the landlord. v3 (developer approved the latency plan, 2026-11-25): be quick, leave walking from a landing page to its unit list to the host, and report units seen in search results on building/manager sites for host verification. v4 (developer approved, 2026-11-25): net effective prices go in net_effective_rent, never listed_rent; current concessions are copied verbatim.",
+      "boundaries": "Changes only how the hosted search reads pages. The host still drops unopened pages, adverse availability and hard-condition failures; the skill cannot add tools, change requirements or grant approval."
+    },
+    {
+      "id": "listing_page_fetch",
+      "version": "3",
+      "kind": "host_procedure",
+      "file": "listing_page_fetch/SKILL.md",
+      "used_by": "backend/app/tools/page_reader.py via web_search.read_candidates (host code, not a prompt)",
+      "approved_by": "project developer",
+      "approved_at": "2026-11-25",
+      "approval_basis": "Developer request in conversation: read listing pages with several methods in order, lightest first, moving to the next only when the previous cannot read the page; a separate skill. v2 (developer approved the latency plan, 2026-11-25): the host follows up to two same-site unit-list links in parallel instead of the hosted search opening them one by one. v3 (developer approved, 2026-11-25): take a unit row's single price when the model left it empty; a page-level 'net effective' note makes that price net effective, not the contract rent; copy the page's current concession with the time seen.",
+      "boundaries": "Public https pages only, public resolved addresses on every hop, robots.txt honoured, size/time limits, no user data sent, no paid fallback. A lead is kept only when the host or the hosted search actually saw that unit on its page."
+    }
+  ]
+}

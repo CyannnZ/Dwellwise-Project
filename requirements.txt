@@ -1,0 +1,10 @@
+# Product API, requirements and data tools; no local inference or training stack.
+fastapi==0.165.0
+uvicorn==0.54.0
+pandas==3.1.0
+pydantic==2.14.2
+python-dotenv==1.2.4
+requests==2.34.2
+openai==3.57.0
+
+Pillow==13.0.0

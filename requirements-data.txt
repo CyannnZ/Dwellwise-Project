@@ -1,0 +1,3 @@
+# No GPU, model API, embedding service, or API key needed for data rebuilding.
+pandas>=2.2,<4
+requests>=2.32,<3

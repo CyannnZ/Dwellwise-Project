@@ -1,0 +1,65 @@
+{
+  "source_version": "83eb43e",
+  "prompt_version": "2026-12-10.3",
+  "advisor": "gpt-6.2-sol",
+  "grader": "gpt-5.5-2026-04-23",
+  "dimensions": {
+    "intent": "Addresses the present decision and the real underlying priority",
+    "evidence": "Attributes and calculates amounts, time, caveats correctly",
+    "tradeoff": "Explains what is gained or lost and when the recommendation changes",
+    "agency": "Protects hard limits, avoids pressure and duplicate questions",
+    "adaptation": "Integrates updated evidence, or in one turn applies the stated conditions without inventing preferences"
+  },
+  "B": {
+    "cases": 48,
+    "runs": 144,
+    "passed": 138,
+    "stable": 45,
+    "mean_case_s": 11.06,
+    "turns": 171,
+    "model_usd": 1.773115,
+    "by_model": {
+      "usage_runs": 144,
+      "runs": 144,
+      "models": {
+        "gpt-6.2-sol": {
+          "calls": 277,
+          "input_tokens": 6539437,
+          "cached_input_tokens": 6269073,
+          "output_tokens": 60548,
+          "cost_usd": 1.773115,
+          "price_versions": [
+            "openai-standard-short-context-2026-11-25"
+          ],
+          "cached_input_share": 0.9586563797464521
+        }
+      }
+    }
+  },
+  "D": {
+    "cases": 10,
+    "runs": 30,
+    "passed": 30,
+    "stable": 10,
+    "mean_case_s": 12.943,
+    "turns": 51,
+    "model_usd": 0.346092,
+    "by_model": {
+      "usage_runs": 30,
+      "runs": 30,
+      "models": {
+        "gpt-6.2-sol": {
+          "calls": 54,
+          "input_tokens": 1225141,
+          "cached_input_tokens": 1192900,
+          "output_tokens": 16232,
+          "cost_usd": 0.346092,
+          "price_versions": [
+            "openai-standard-short-context-2026-11-25"
+          ],
+          "cached_input_share": 0.973683845369635
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "refreshed_at": "2026-11-21T05:43:00.190029+00:00",
+  "sources": [
+    {
+      "id": "streeteasy",
+      "url": "https://cdn-charts.streeteasy.com/Master%20Report.zip",
+      "kind": "streeteasy",
+      "city": "New York City",
+      "scope": "All published NYC rental areas and five layout categories; monthly observations, not available units",
+      "reference": "https://streeteasy.com/blog/data-dashboard/",
+      "attribution": "streeteasy",
+      "retrieved_at": "2026-11-17T23:00:34.288456+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/05d017d90302883339eca32fe920b6b170d85a3583d6f436bd78a720bc6adfdc.bin",
+          "sha256": "05d017d90302883339eca32fe920b6b170d85a3583d6f436bd78a720bc6adfdc",
+          "bytes": 2494267,
+          "url": "https://cdn-charts.streeteasy.com/Master%20Report.zip",
+          "content_type": "application/octet-stream",
+          "last_modified": "Thu, 05 Nov 2026 05:11:28 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "zori",
+      "url": "https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfrcondomfr_sm_month.csv",
+      "kind": "zori",
+      "city": "NYC and Philadelphia metros",
+      "scope": "New York and Philadelphia metropolitan areas; all homes; smoothed ZORI",
+      "reference": "https://www.zillow.com/research/data/",
+      "attribution": "zori",
+      "retrieved_at": "2026-11-17T23:00:34.795160+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/a02ae5e8abaa692f411276fe75714c5148cae0a09cdaa687638241a86b212036.bin",
+          "sha256": "a02ae5e8abaa692f411276fe75714c5148cae0a09cdaa687638241a86b212036",
+          "bytes": 1091287,
+          "url": "https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfrcondomfr_sm_month.csv",
+          "content_type": "application/octet-stream",
+          "last_modified": "Mon, 16 Nov 2026 16:55:03 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "acs_geography",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt",
+      "kind": "acs_geo",
+      "city": "NYC and Philadelphia",
+      "scope": "2020–2024 ACS five-year geography metadata; selected counties, places and tracts",
+      "reference": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+      "attribution": "acs_geography",
+      "retrieved_at": "2026-11-17T23:00:35.797695+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344.bin",
+          "sha256": "b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344",
+          "bytes": 90707242,
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt",
+          "content_type": "text/plain",
+          "last_modified": "Thu, 22 Jan 2026 12:15:04 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "acs_rent",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+      "kind": "acs",
+      "city": "NYC and Philadelphia",
+      "scope": "2020–2024 five-year median gross rent and margin of error; occupied cash-rent housing, not asking rent",
+      "reference": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+      "attribution": "acs_rent",
+      "table": "B25064",
+      "retrieved_at": "2026-11-17T23:00:39.897357+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/b36e6dc1fcef36b8b307d31b37517b64c80d8b9c70d48c9b1894242860f42eb0.bin",
+          "sha256": "b36e6dc1fcef36b8b307d31b37517b64c80d8b9c70d48c9b1894242860f42eb0",
+          "bytes": 17272062,
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+          "content_type": null,
+          "last_modified": "Thu, 29 Jan 2026 13:13:09 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "acs_income",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+      "kind": "acs",
+      "city": "NYC and Philadelphia",
+      "scope": "2020–2024 five-year median household income and margin of error; regional context only",
+      "reference": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+      "attribution": "acs_income",
+      "table": "B19013",
+      "retrieved_at": "2026-11-17T23:00:40.955800+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229.bin",
+          "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+          "bytes": 17917916,
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+          "content_type": null,
+          "last_modified": "Thu, 29 Jan 2026 12:57:38 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "mta_subway",
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+      "kind": "gtfs",
+      "city": "New York City",
+      "scope": "Regular subway GTFS; scheduled service only, not all transit modes or live disruptions",
+      "reference": "https://www.mta.info/developers",
+      "attribution": "mta_subway",
+      "retrieved_at": "2026-11-17T23:00:41.843300+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/acb122715bd90aeacf61f4559722ccf0b7de9c63317200a6dd7480246488f1e6.bin",
+          "sha256": "acb122715bd90aeacf61f4559722ccf0b7de9c63317200a6dd7480246488f1e6",
+          "bytes": 5606305,
+          "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+          "content_type": "application/zip",
+          "last_modified": "Wed, 28 Oct 2026 16:39:52 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "septa",
+      "url": "https://www3.septa.org/developer/gtfs_public.zip",
+      "kind": "gtfs",
+      "city": "Philadelphia",
+      "scope": "SEPTA supplied bus and rail schedules, including nested archives; not live arrivals",
+      "reference": "https://www3.septa.org/developer/",
+      "attribution": "septa",
+      "retrieved_at": "2026-11-17T23:00:42.647848+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/acff1b8757dd33fd195bd0e2fed75076d4e5be1bda5441c64aa85a259ab22813.bin",
+          "sha256": "acff1b8757dd33fd195bd0e2fed75076d4e5be1bda5441c64aa85a259ab22813",
+          "bytes": 26745416,
+          "url": "https://www3.septa.org/developer/gtfs_public.zip",
+          "content_type": "application/zip",
+          "last_modified": "Mon, 26 Oct 2026 14:18:26 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "hpd_recent",
+      "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json",
+      "kind": "hpd",
+      "city": "New York City",
+      "scope": "Violations issued 2026-10-19 <= date < 2026-11-18; at most 100000, all statuses; NOT full building history",
+      "reference": "https://www.nyc.gov/site/hpd/about/open-data.page",
+      "attribution": "hpd_recent",
+      "start": "2026-10-19",
+      "end": "2026-11-18",
+      "max_pages": 10,
+      "page_size": 10000,
+      "retrieved_at": "2026-11-17T23:09:01.551612+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/ebaeaa7803237f6cc9620f12c470b45372bee1fb9f75eaf7fbb8381d56943f4a.bin",
+          "sha256": "ebaeaa7803237f6cc9620f12c470b45372bee1fb9f75eaf7fbb8381d56943f4a",
+          "bytes": 5156454,
+          "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json?%24select=violationid%2Cbuildingid%2Cboro%2Chousenumber%2Cstreetname%2Czip%2Capartment%2Cclass%2Cnovissueddate%2Ccurrentstatus%2Ccurrentstatusdate%2Cviolationstatus%2Cnovdescription&%24where=novissueddate+%3E%3D+%272026-10-19T00%3A00%3A00%27+AND+novissueddate+%3C+%272026-11-18T00%3A00%3A00%27&%24order=violationid+ASC&%24limit=10000&%24offset=0",
+          "content_type": "application/json;charset=utf-8",
+          "last_modified": "Tue, 17 Nov 2026 16:08:45 GMT"
+        },
+        {
+          "path": "data/external/raw/c32b53497d34e4a7b8d3c3d60f5ffcdd0fb2f2807d306993dc84e8f6c5c3fd8f.bin",
+          "sha256": "c32b53497d34e4a7b8d3c3d60f5ffcdd0fb2f2807d306993dc84e8f6c5c3fd8f",
+          "bytes": 5240579,
+          "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json?%24select=violationid%2Cbuildingid%2Cboro%2Chousenumber%2Cstreetname%2Czip%2Capartment%2Cclass%2Cnovissueddate%2Ccurrentstatus%2Ccurrentstatusdate%2Cviolationstatus%2Cnovdescription&%24where=novissueddate+%3E%3D+%272026-10-19T00%3A00%3A00%27+AND+novissueddate+%3C+%272026-11-18T00%3A00%3A00%27&%24order=violationid+ASC&%24limit=10000&%24offset=10000",
+          "content_type": "application/json;charset=utf-8",
+          "last_modified": "Tue, 17 Nov 2026 16:08:45 GMT"
+        },
+        {
+          "path": "data/external/raw/0814fce859bb5774d174caba2e3929e9b4e6ba88027fc8b88430bd3d91466d63.bin",
+          "sha256": "0814fce859bb5774d174caba2e3929e9b4e6ba88027fc8b88430bd3d91466d63",
+          "bytes": 5276055,
+          "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json?%24select=violationid%2Cbuildingid%2Cboro%2Chousenumber%2Cstreetname%2Czip%2Capartment%2Cclass%2Cnovissueddate%2Ccurrentstatus%2Ccurrentstatusdate%2Cviolationstatus%2Cnovdescription&%24where=novissueddate+%3E%3D+%272026-10-19T00%3A00%3A00%27+AND+novissueddate+%3C+%272026-11-18T00%3A00%3A00%27&%24order=violationid+ASC&%24limit=10000&%24offset=20000",
+          "content_type": "application/json;charset=utf-8",
+          "last_modified": "Tue, 17 Nov 2026 16:08:45 GMT"
+        },
+        {
+          "path": "data/external/raw/5023e8de8ccae8c57f44e19e9fa18930a8c11e9c0a3b2d42de2c803e2b3af4ca.bin",
+          "sha256": "5023e8de8ccae8c57f44e19e9fa18930a8c11e9c0a3b2d42de2c803e2b3af4ca",
+          "bytes": 5252541,
+          "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json?%24select=violationid%2Cbuildingid%2Cboro%2Chousenumber%2Cstreetname%2Czip%2Capartment%2Cclass%2Cnovissueddate%2Ccurrentstatus%2Ccurrentstatusdate%2Cviolationstatus%2Cnovdescription&%24where=novissueddate+%3E%3D+%272026-10-19T00%3A00%3A00%27+AND+novissueddate+%3C+%272026-11-18T00%3A00%3A00%27&%24order=violationid+ASC&%24limit=10000&%24offset=30000",
+          "content_type": "application/json;charset=utf-8",
+          "last_modified": "Tue, 17 Nov 2026 16:08:45 GMT"
+        },
+        {
+          "path": "data/external/raw/c3c77026c959179ca4ea2e43edb25dd6e3ac2c9cf6c386eb0e48bde8c80b739c.bin",
+          "sha256": "c3c77026c959179ca4ea2e43edb25dd6e3ac2c9cf6c386eb0e48bde8c80b739c",
+          "bytes": 5261419,
+          "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json?%24select=violationid%2Cbuildingid%2Cboro%2Chousenumber%2Cstreetname%2Czip%2Capartment%2Cclass%2Cnovissueddate%2Ccurrentstatus%2Ccurrentstatusdate%2Cviolationstatus%2Cnovdescription&%24where=novissueddate+%3E%3D+%272026-10-19T00%3A00%3A00%27+AND+novissueddate+%3C+%272026-11-18T00%3A00%3A00%27&%24order=violationid+ASC&%24limit=10000&%24offset=40000",
+          "content_type": "application/json;charset=utf-8",
+          "last_modified": "Tue, 17 Nov 2026 16:08:45 GMT"
+        },
+        {
+          "path": "data/external/raw/df135a70737906df94c9283d075a0dc340939fac66cb313402705e2bf1c3955c.bin",
+          "sha256": "df135a70737906df94c9283d075a0dc340939fac66cb313402705e2bf1c3955c",
+          "bytes": 5296111,
+          "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json?%24select=violationid%2Cbuildingid%2Cboro%2Chousenumber%2Cstreetname%2Czip%2Capartment%2Cclass%2Cnovissueddate%2Ccurrentstatus%2Ccurrentstatusdate%2Cviolationstatus%2Cnovdescription&%24where=novissueddate+%3E%3D+%272026-10-19T00%3A00%3A00%27+AND+novissueddate+%3C+%272026-11-18T00%3A00%3A00%27&%24order=violationid+ASC&%24limit=10000&%24offset=50000",
+          "content_type": "application/json;charset=utf-8",
+          "last_modified": "Tue, 17 Nov 2026 16:08:45 GMT"
+        },
+        {
+          "path": "data/external/raw/3f411d09aa28fd764eb3f1b96959b82c8a517510804a4ba77e24ad543daefa84.bin",
+          "sha256": "3f411d09aa28fd764eb3f1b96959b82c8a517510804a4ba77e24ad543daefa84",
+          "bytes": 5248192,
+          "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json?%24select=violationid%2Cbuildingid%2Cboro%2Chousenumber%2Cstreetname%2Czip%2Capartment%2Cclass%2Cnovissueddate%2Ccurrentstatus%2Ccurrentstatusdate%2Cviolationstatus%2Cnovdescription&%24where=novissueddate+%3E%3D+%272026-10-19T00%3A00%3A00%27+AND+novissueddate+%3C+%272026-11-18T00%3A00%3A00%27&%24order=violationid+ASC&%24limit=10000&%24offset=60000",
+          "content_type": "application/json;charset=utf-8",
+          "last_modified": "Tue, 17 Nov 2026 16:08:45 GMT"
+        },
+        {
+          "path": "data/external/raw/d8581cfdd245cc0bf1215dc9fea90c2768048a666ee39ea8e29947c540a690cf.bin",
+          "sha256": "d8581cfdd245cc0bf1215dc9fea90c2768048a666ee39ea8e29947c540a690cf",
+          "bytes": 2028441,
+          "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json?%24select=violationid%2Cbuildingid%2Cboro%2Chousenumber%2Cstreetname%2Czip%2Capartment%2Cclass%2Cnovissueddate%2Ccurrentstatus%2Ccurrentstatusdate%2Cviolationstatus%2Cnovdescription&%24where=novissueddate+%3E%3D+%272026-10-19T00%3A00%3A00%27+AND+novissueddate+%3C+%272026-11-18T00%3A00%3A00%27&%24order=violationid+ASC&%24limit=10000&%24offset=70000",
+          "content_type": "application/json;charset=utf-8",
+          "last_modified": "Tue, 17 Nov 2026 16:08:45 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true,
+      "pagination_note": "Ordered live endpoint; updates during pagination are possible. No-hit never proves no violations."
+    },
+    {
+      "id": "philly_li_recent",
+      "url": "https://phl.carto.com/api/v2/sql",
+      "kind": "li",
+      "city": "Philadelphia",
+      "scope": "Violations issued 2026-10-19 <= date < 2026-11-18; at most 50000, all statuses; NOT full building history",
+      "reference": "https://data.phila.gov/visualizations/li-violations",
+      "attribution": "philly_li_recent",
+      "start": "2026-10-19",
+      "end": "2026-11-18",
+      "max_pages": 5,
+      "page_size": 10000,
+      "retrieved_at": "2026-11-17T23:09:28.079891+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/f922012bb7e38a896bf947b3de7094e723a54425447c384851c7b373e45bdb67.bin",
+          "sha256": "f922012bb7e38a896bf947b3de7094e723a54425447c384851c7b373e45bdb67",
+          "bytes": 2233102,
+          "url": "https://phl.carto.com/api/v2/sql?q=SELECT+objectid%2Cviolationnumber%2Caddress%2Cunit_num%2Czip%2Cviolationdate%2Cviolationstatus%2Cviolationresolutiondate%2Cviolationcodetitle+FROM+violations+WHERE+violationdate+%3E%3D+%272026-10-19%27+AND+violationdate+%3C+%272026-11-18%27+ORDER+BY+objectid+ASC+LIMIT+10000+OFFSET+0",
+          "content_type": "application/json; charset=utf-8",
+          "last_modified": "Tue, 17 Nov 2026 23:09:28 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true,
+      "pagination_note": "Ordered live endpoint; updates during pagination are possible. No-hit never proves no violations."
+    },
+    {
+      "id": "nyc_hunting",
+      "url": "https://www.nyc.gov/site/hpd/services-and-information/apartment-hunting-tips.page",
+      "kind": "document",
+      "city": "New York City",
+      "scope": "Official page snapshot for retrieval; recheck current rules at source",
+      "reference": "https://www.nyc.gov/site/hpd/services-and-information/apartment-hunting-tips.page",
+      "attribution": "nyc_hunting",
+      "title": "Apartment Hunting Tips",
+      "retrieved_at": "2026-11-17T23:01:15.761793+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/04856c2f1cfaa76ff2dfbe41b33abbc8feba747e8b6001ccfc789f47b1a8e77d.bin",
+          "sha256": "04856c2f1cfaa76ff2dfbe41b33abbc8feba747e8b6001ccfc789f47b1a8e77d",
+          "bytes": 26179,
+          "url": "https://www.nyc.gov/site/hpd/services-and-information/apartment-hunting-tips.page",
+          "content_type": "text/html;charset=UTF-8",
+          "last_modified": null
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "nyc_tenant",
+      "url": "https://www.nyc.gov/site/hpd/services-and-information/tenants-rights-and-responsibilities.page",
+      "kind": "document",
+      "city": "New York City",
+      "scope": "Official page snapshot for retrieval; recheck current rules at source",
+      "reference": "https://www.nyc.gov/site/hpd/services-and-information/tenants-rights-and-responsibilities.page",
+      "attribution": "nyc_tenant",
+      "title": "Tenant Rights and Responsibilities",
+      "retrieved_at": "2026-11-17T23:01:16.195137+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/cffc4ceae71fc23c4da7333860b6509efa92be7eac64abf44b64f9b0d4586604.bin",
+          "sha256": "cffc4ceae71fc23c4da7333860b6509efa92be7eac64abf44b64f9b0d4586604",
+          "bytes": 44955,
+          "url": "https://www.nyc.gov/site/hpd/services-and-information/tenants-rights-and-responsibilities.page",
+          "content_type": "text/html;charset=UTF-8",
+          "last_modified": null
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "nyc_violations_help",
+      "url": "https://www.nyc.gov/site/hpd/services-and-information/clear-violations.page",
+      "kind": "document",
+      "city": "New York City",
+      "scope": "Official page snapshot for retrieval; recheck current rules at source",
+      "reference": "https://www.nyc.gov/site/hpd/services-and-information/clear-violations.page",
+      "attribution": "nyc_violations_help",
+      "title": "How to check and clear HPD violations",
+      "retrieved_at": "2026-11-17T23:01:16.525574+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/d30948afced9d85cae344f068bdca14f8d4719ceb7eaab5322663ba5956b5775.bin",
+          "sha256": "d30948afced9d85cae344f068bdca14f8d4719ceb7eaab5322663ba5956b5775",
+          "bytes": 39031,
+          "url": "https://www.nyc.gov/site/hpd/services-and-information/clear-violations.page",
+          "content_type": "text/html;charset=UTF-8",
+          "last_modified": null
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "philly_suitability",
+      "url": "https://www.phila.gov/departments/fair-housing-commission/tenant-protections/rental-suitability/",
+      "kind": "document",
+      "city": "Philadelphia",
+      "scope": "Official page snapshot for retrieval; recheck current rules at source",
+      "reference": "https://www.phila.gov/departments/fair-housing-commission/tenant-protections/rental-suitability/",
+      "attribution": "philly_suitability",
+      "title": "Rental suitability",
+      "retrieved_at": "2026-11-17T23:01:16.755953+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/0bec3e746255e2c9289ff2b4b4f730d39c4440563d3861eaf8cdab24a813d127.bin",
+          "sha256": "0bec3e746255e2c9289ff2b4b4f730d39c4440563d3861eaf8cdab24a813d127",
+          "bytes": 47780,
+          "url": "https://www.phila.gov/departments/fair-housing-commission/tenant-protections/rental-suitability/",
+          "content_type": "text/html; charset=UTF-8",
+          "last_modified": "Tue, 17 Nov 2026 01:22:57 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "nyc_broker_fees",
+      "url": "https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page",
+      "kind": "document",
+      "city": "New York City",
+      "scope": "Official page snapshot for retrieval; recheck current rules at source",
+      "reference": "https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page",
+      "attribution": "nyc_broker_fees",
+      "title": "FARE Act: Broker Fees FAQ",
+      "retrieved_at": "2026-11-17T23:11:52.016209+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/d51ce073dee9b9db9ed3375401bd7600f6572ec96fedce8f9f091b45c9f828b4.bin",
+          "sha256": "d51ce073dee9b9db9ed3375401bd7600f6572ec96fedce8f9f091b45c9f828b4",
+          "bytes": 29261,
+          "url": "https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page",
+          "content_type": "text/html;charset=UTF-8",
+          "last_modified": null
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    },
+    {
+      "id": "acs_rent_by_bedrooms",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat",
+      "kind": "acs",
+      "city": "NYC and Philadelphia",
+      "scope": "2020–2024 five-year median gross rent by bedroom count and margin of error; occupied cash-rent housing, with no bathroom breakdown",
+      "reference": "https://api.census.gov/data/2024/acs/acs5/groups/B25031.html",
+      "attribution": "acs_rent_by_bedrooms",
+      "table": "B25031",
+      "retrieved_at": "2026-11-21T05:42:57.730919+00:00",
+      "files": [
+        {
+          "path": "data/external/raw/9c4f73195ae2da185c5a2b66de1e905ccb831772337d19c3eaabee63a1a43d63.bin",
+          "sha256": "9c4f73195ae2da185c5a2b66de1e905ccb831772337d19c3eaabee63a1a43d63",
+          "bytes": 38058191,
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25031.dat",
+          "content_type": null,
+          "last_modified": "Thu, 29 Jan 2026 13:11:10 GMT"
+        }
+      ],
+      "status": "downloaded",
+      "coverage_complete": true
+    }
+  ]
+}

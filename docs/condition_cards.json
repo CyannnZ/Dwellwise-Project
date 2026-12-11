@@ -1,0 +1,587 @@
+[
+  {
+    "field": "pets",
+    "label": "pets",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.pets.value"
+  },
+  {
+    "field": "commute_transit",
+    "label": "transit commute",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.commute_transit.value"
+  },
+  {
+    "field": "commute_walk",
+    "label": "walking commute",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.commute_walk.value"
+  },
+  {
+    "field": "commute_drive",
+    "label": "driving commute",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.commute_drive.value"
+  },
+  {
+    "field": "commute_bicycle",
+    "label": "cycling commute",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.commute_bicycle.value"
+  },
+  {
+    "field": "destination",
+    "label": "work / school destination",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.destination.value"
+  },
+  {
+    "field": "has_car",
+    "label": "has a car",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.has_car.value"
+  },
+  {
+    "field": "commute_mode",
+    "label": "preferred travel mode",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.commute_mode.value"
+  },
+  {
+    "field": "parking",
+    "label": "parking",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.parking.value"
+  },
+  {
+    "field": "occupants",
+    "label": "occupants",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.occupants.value"
+  },
+  {
+    "field": "living_arrangement",
+    "label": "living arrangement",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.living_arrangement.value"
+  },
+  {
+    "field": "rental_scope",
+    "label": "whole unit / shared",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.rental_scope.value"
+  },
+  {
+    "field": "layout",
+    "label": "layout",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.layout.value"
+  },
+  {
+    "field": "private_bathroom",
+    "label": "private bathroom",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.private_bathroom.value"
+  },
+  {
+    "field": "max_bedrooms",
+    "label": "max bedrooms",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.max_bedrooms.value"
+  },
+  {
+    "field": "max_bathrooms",
+    "label": "max bathrooms",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.max_bathrooms.value"
+  },
+  {
+    "field": "shared_occupancy_limit",
+    "label": "max people sharing",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.shared_occupancy_limit.value"
+  },
+  {
+    "field": "ideal_budget",
+    "label": "ideal budget",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.ideal_budget.value"
+  },
+  {
+    "field": "budget_cap",
+    "label": "explicit budget cap",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "hard"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.budget_cap.value"
+  },
+  {
+    "field": "ideal_commute",
+    "label": "ideal commute minutes",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.ideal_commute.value"
+  },
+  {
+    "field": "commute_cap",
+    "label": "explicit commute cap",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "hard"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.commute_cap.value"
+  },
+  {
+    "field": "move_in",
+    "label": "move-in date",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.move_in.value"
+  },
+  {
+    "field": "lease_months",
+    "label": "lease length",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.lease_months.value"
+  },
+  {
+    "field": "laundry_in_unit",
+    "label": "in-unit laundry",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.laundry_in_unit.value"
+  },
+  {
+    "field": "laundry_available",
+    "label": "laundry (location not specified)",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.laundry_available.value"
+  },
+  {
+    "field": "cats_allowed",
+    "label": "cats allowed",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.cats_allowed.value"
+  },
+  {
+    "field": "dogs_allowed",
+    "label": "dogs allowed",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.dogs_allowed.value"
+  },
+  {
+    "field": "elevator",
+    "label": "elevator",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.elevator.value"
+  },
+  {
+    "field": "air_conditioning",
+    "label": "air conditioning",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.air_conditioning.value"
+  },
+  {
+    "field": "accessible",
+    "label": "accessibility features",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.accessible.value"
+  },
+  {
+    "field": "priorities",
+    "label": "explicit priorities",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.priorities.value"
+  },
+  {
+    "field": "concessions",
+    "label": "conditional trade-offs",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.concessions.value"
+  },
+  {
+    "field": "exploration_selection",
+    "label": "option being explored",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "exploration"
+    ],
+    "operations": [
+      "explore",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.exploration_selection.value"
+  },
+  {
+    "field": "preferred_areas",
+    "label": "areas to look at",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.preferred_areas.value"
+  },
+  {
+    "field": "rent_split",
+    "label": "rent split",
+    "required_to_explore": false,
+    "allowed_kinds": [
+      "soft",
+      "hard",
+      "exploration"
+    ],
+    "operations": [
+      "set",
+      "withdraw",
+      "skip",
+      "uncertain"
+    ],
+    "value_schema_property": "requirements.rent_split.value"
+  }
+]
