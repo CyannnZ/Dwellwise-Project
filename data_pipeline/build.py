@@ -15,16 +15,21 @@ ROOT=Path(__file__).resolve().parents[1]
 DATABASE=ROOT/'data/warehouse/dwellwise.sqlite3'
 
 
+def create_listing_table(db):
+    from .listings import COLUMNS, NUMERIC
+    fields=','.join('"'+c+'" '+('REAL' if c in NUMERIC else 'INTEGER' if c=='historical' else 'TEXT') for c in COLUMNS)
+    db.execute('CREATE TABLE listings ('+fields+')')
+
+
 def import_legacy(db,root,report):
-    from .listings import COLUMNS,NUMERIC
+    from .listings import COLUMNS
     seed=root/'data/seeds/manhattan_advertising_20261104.json.gz'
     seed_manifest=json.loads((seed.parent/'manifest.json').read_text(encoding='utf-8'))
     if sha(seed)!=seed_manifest['sha256']:raise ValueError('Legacy seed hash mismatch')
     with gzip.open(seed,'rt',encoding='utf-8') as f: payload=json.load(f)
     rows=payload['rows']
     if len({r['listing_id'] for r in rows})!=len(rows):raise ValueError('Duplicate seed IDs')
-    fields=','.join('"'+c+'" '+('REAL' if c in NUMERIC else 'INTEGER' if c=='historical' else 'TEXT') for c in COLUMNS)
-    db.execute('CREATE TABLE listings ('+fields+')')
+    create_listing_table(db)
     db.executemany('INSERT INTO listings VALUES ('+','.join('?' for _ in COLUMNS)+')', [tuple(r.get(c) for c in COLUMNS) for r in rows])
     report['legacy_sample']={'rows':len(rows),'sha256':sha(seed),'limitations':payload['limitations']}
 
@@ -76,7 +81,7 @@ def validate(db):
     return {'sqlite_integrity':'ok','gtfs_ids_unique':True,'gtfs_foreign_keys_valid':True}
 
 
-def rebuild(root=ROOT, target=None, fetch_missing=False):
+def rebuild(root=ROOT, target=None, fetch_missing=False, *, include_history=True):
     root=Path(root).resolve();target=Path(target) if target else root/'data/warehouse/dwellwise.sqlite3'
     lock=json.loads((root/'data/sources.lock.json').read_text(encoding='utf-8'))
     verify_inputs(root,lock,fetch_missing=fetch_missing)
@@ -93,7 +98,14 @@ def rebuild(root=ROOT, target=None, fetch_missing=False):
         with closing(sqlite3.connect(tmp)) as db:
             db.execute('PRAGMA journal_mode=DELETE');clean.schema(db)
             populate_revision_index(db,root)
-            import_legacy(db,root,report);import_historical(db,root,report)
+            if include_history:
+                import_legacy(db,root,report)
+                import_historical(db,root,report)
+            else:
+                # Railway serves live searches without redistributing research samples.
+                create_listing_table(db)
+                report['historical'] = {}
+                report['legacy_sample'] = {'rows': 0, 'status': 'excluded_from_hosted_build'}
             geo_spec=next((s for s in lock['sources'] if s['id']=='acs_geography' and s['files']),None)
             geo=clean.acs_geography(root/geo_spec['files'][0]['path']) if geo_spec else None
             for spec in lock['sources']:

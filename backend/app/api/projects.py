@@ -15,7 +15,7 @@ router = APIRouter(prefix='/api/v1')
 def identity_view(profile):
     registered=bool(profile['email'])
     return {'mode':'email_identifier' if registered else 'local_anonymous_device','login_configured':registered,
-            'cross_device_recovery':False,'email_verified':False,'profile':profile}
+            'cross_device_recovery':registered,'email_verified':False,'profile':profile}
 
 
 @router.get('/identity',response_model=IdentityView)

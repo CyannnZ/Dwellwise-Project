@@ -21,3 +21,9 @@ Copy `.env.example` to `.env` only if you need optional configuration. Keep all 
 - The browser uses Leaflet with OpenStreetMap. Google place results are presented separately from the OSM map.
 
 Source metadata may reference files that exist only in an authorized build environment. The local tests never require the full historical dataset.
+
+## Railway deployment
+
+The Docker image builds the React client in Railway mode and serves the API and operations UI in one service. The service mounts its existing volume at `/persist`. Keep the volume, environment variables and current start command attached when switching the GitHub source. The image default requires a site password. The demonstration service supplies its own start command.
+
+The [hosted startup](../scripts/railway_start.py) checks the pinned public inputs in `/persist/sources.zip` and uses the market pipeline without the optional research archives. Historical sample tables stay empty on a fresh hosted build. Market statistics and live listing searches remain separate. Private projects stay on the volume. Never commit the archive, private state or provider credentials.

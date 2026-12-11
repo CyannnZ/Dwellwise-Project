@@ -60,6 +60,6 @@ Open [the local site](http://127.0.0.1:8000/). This starts the interface and loc
 
 ## Source scope
 
-This public snapshot is based on the December 10 study version `83eb43e`. It includes the React/TypeScript client, FastAPI service, [advisor loop](backend/app/agent/loop.py), [tool runtime](backend/app/tools/), [data pipeline](data_pipeline/) and [development evaluation](evals/benchmark/). The public copy limits profile access to the original browser credential. Signing out ends access to that local profile. Use fictional addresses and keep the server on localhost.
+This public snapshot is based on the December 10 study version `83eb43e`. It includes the React/TypeScript client, FastAPI service, [advisor loop](backend/app/agent/loop.py), [tool runtime](backend/app/tools/), [data pipeline](data_pipeline/) and [development evaluation](evals/benchmark/). The demo uses an unverified email identifier. Anyone who enters the same identifier can reopen its projects, even after sign-out or on another device. Use a unique fictional address and synthetic housing details.
 
-The study used a separately configured deployment. This repository omits production state, historical listing archives, design photographs, deployment configuration and raw evaluation traces. [Privacy and publication notes](docs/PRIVACY.md) explain the boundaries.
+The study used a separately configured deployment. This repository omits production state, historical listing archives, design photographs, deployment secrets and raw evaluation traces. [Privacy and publication notes](docs/PRIVACY.md) explain the boundaries.

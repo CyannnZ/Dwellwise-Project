@@ -120,10 +120,7 @@ class PrivateStore:
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             row=db.execute('SELECT id FROM owners WHERE email=?',(email,)).fetchone()
-            if row:
-                if row['id'] != previous:
-                    raise ApiError(403, 'device_required', 'Use the original browser profile for this local demo.')
-                owner = previous
+            if row:owner=row['id']
             else:
                 anonymous=db.execute('SELECT id FROM owners WHERE id=? AND email IS NULL',(previous,)).fetchone()
                 owner=anonymous['id'] if anonymous else secrets.token_hex(16)
